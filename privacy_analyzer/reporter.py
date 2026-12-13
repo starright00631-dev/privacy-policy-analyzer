@@ -34,9 +34,10 @@ def print_report(url: str, results: dict) -> None:
     _section("📦  DATA CATEGORIES DETECTED")
     cats = results["data_categories"]
     if cats:
-        for cat, examples in cats.items():
-            kw = examples[0]["keyword"] if examples else "—"
-            ex = examples[0]["sentence"] if examples else ""
+        for cat, details in cats.items():
+            kw = ", ".join(details["matched_keywords"][:3])
+            examples = details["example_sentences"]
+            ex = examples[0] if examples else ""
             print(f"\n  ✓  {cat}  (trigger: '{kw}')")
             if ex:
                 print(f"     └─ \"{ex}\"")
@@ -66,19 +67,21 @@ def print_report(url: str, results: dict) -> None:
     _section("🗓   DATA RETENTION")
     ret = results["retention_policy"]
     if ret["detected"]:
-        print("  Status: Retention period mentioned")
+        print("  Status: Retention language matched")
         for ex in ret["examples"]:
             print(f"  └─ \"{ex}\"")
     else:
-        print("  Status: ⚠  No explicit retention period stated")
-        print("  Note  : Absence of retention language means data may be kept indefinitely.")
+        print("  Status: ⚠  No retention language matched")
+        print("  Note  : Check the full notice and any linked retention schedules.")
 
     print("\n" + "=" * 60 + "\n")
 
 
-def save_json(url: str, results: dict, filepath: str = "report.json") -> None:
+def save_json(url: str, results: dict, filepath: str = "report.json", *,
+              source="unknown", retrieval_url=None) -> None:
     """Serialize results to a JSON file for downstream use."""
-    output = {"source_url": url, "analysis": results}
+    output = {"source_url": url, "data_source": source,
+              "retrieval_url": retrieval_url, "analysis": results}
     with open(filepath, "w", encoding="utf-8") as f:
         json.dump(output, f, indent=2, ensure_ascii=False)
     print(f"  JSON report saved → {filepath}")

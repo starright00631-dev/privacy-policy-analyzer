@@ -380,13 +380,14 @@ def _wayback_fallback(url: str) -> tuple:
 def fetch_policy(primary_url: str,
                  fallback_urls: list = None,
                  use_wayback: bool = True,
-                 retry_on_429: int = 2) -> tuple:
+                 retry_on_429: int = 2, *, include_url: bool = False) -> tuple:
     """
     Fetch a privacy policy with three-layer fallback.
     Each layer is only accepted if it returns >= MIN_WORDS words.
     Short results (index pages, stub pages) are rejected and the next layer tried.
 
     Returns (text, source_label) where source_label is 'live', 'fallback', or 'wayback'.
+    With include_url, append the selected request URL (before redirects).
     Raises RuntimeError if all strategies fail or return too little text.
     """
     errors = []
@@ -398,7 +399,7 @@ def fetch_policy(primary_url: str,
             text = _fetch_raw(primary_url)
             wc = len(text.split())
             if wc >= MIN_WORDS:
-                return text, "live"
+                return (text, "live", primary_url) if include_url else (text, "live")
             else:
                 errors.append(f"primary: only {wc} words (stub/index page)")
                 break   # short result — don't retry, move on
@@ -418,7 +419,7 @@ def fetch_policy(primary_url: str,
             text = _fetch_raw(fb)
             wc = len(text.split())
             if wc >= MIN_WORDS:
-                return text, "fallback"
+                return (text, "fallback", fb) if include_url else (text, "fallback")
             else:
                 errors.append(f"fallback({fb}): only {wc} words")
         except RuntimeError as e:
@@ -430,7 +431,7 @@ def fetch_policy(primary_url: str,
             text, snap_url = _wayback_fallback(primary_url)
             wc = len(text.split())
             if wc >= MIN_WORDS:
-                return text, "wayback"
+                return (text, "wayback", snap_url) if include_url else (text, "wayback")
             else:
                 errors.append(f"wayback: only {wc} words from {snap_url}")
         except RuntimeError as e:

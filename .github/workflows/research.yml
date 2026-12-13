@@ -1,0 +1,22 @@
+name: Policy research
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install '.[aggregate]' 'pydantic>=2,<3'
+      - run: python -m unittest discover -s tests -v
+      - run: python nlp_pipeline_final.py --reuse-chunks nlp_outputs_final/chunks_analyzed.csv --output-dir nlp_outputs_final
+      - run: git diff --exit-code -- nlp_outputs_final

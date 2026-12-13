@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "privacy-policy-analyzer"
+version = "2.0.0"
+description = "Reproducible clause screening and evidence review for privacy policy snapshots"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = []
+
+[project.scripts]
+policy-research = "privacy_analyzer.research:main"
+
+[project.optional-dependencies]
+aggregate = ["pandas>=2.2,<3"]
+collect = ["beautifulsoup4", "readability-lxml", "requests", "playwright"]
+extract = ["instructor", "openai", "pydantic>=2"]
+nlp = ["pandas>=2.2,<3", "spacy>=3.7,<4", "requests", "plotly", "kaleido"]
+
+[tool.setuptools]
+packages = ["privacy_analyzer"]

@@ -46,12 +46,8 @@ for _s in (sys.stdout, sys.stderr):
     except Exception:
         pass
 
-import requests as req
 import pandas as pd
-import spacy
-import plotly.graph_objects as go
-import plotly.express as px
-from plotly.subplots import make_subplots
+from privacy_analyzer.research import build, write_table
 
 warnings.filterwarnings("ignore")
 
@@ -299,6 +295,8 @@ def load_json_reports(reports_dir: str) -> tuple:
               f"{sc_count} 3rd parties")
 
     df = pd.DataFrame(rows)
+    if df.empty:
+        return df, supply_chain_data
     print(f"\n  Total: {len(df)} chunks, {df['company'].nunique()} companies")
     return df, supply_chain_data
 
@@ -311,6 +309,7 @@ def load_json_reports(reports_dir: str) -> tuple:
 
 def load_intent_classifier(hf_token=None):
     """Verify HuggingFace API is reachable. Returns config dict or None."""
+    import requests as req
     token = hf_token or os.environ.get("HF_TOKEN", "")
     if not token:
         print("  No HuggingFace token — intent classification skipped.")
@@ -341,6 +340,7 @@ def classify_intent(text: str, classifier: dict) -> tuple:
            a list: [{...}], which caused all chunks to return Parse Error.
     Fix 2: Add x-wait-for-model header so cold-start returns result, not 503.
     """
+    import requests as req
     payload = {"inputs": text[:1500], "parameters": {"candidate_labels": INTENT_LABELS}}
     headers = {
         "Authorization": f"Bearer {classifier['token']}",
@@ -474,10 +474,10 @@ def run_pipeline(df, run_intent, intent_clf, spacy_model="en_core_web_sm"):
             if i % 20 == 0 or i == n:
                 print(f"    {i}/{n}")
         df["intent_label"] = intents
-        df["intent_score"] = scores
+        df["intent_score"] = [s if l in INTENT_LABELS else None for l, s in zip(intents, scores)]
     else:
         df["intent_label"] = "skipped"
-        df["intent_score"] = 0.0
+        df["intent_score"] = None
 
     # ── Module C: Dark patterns via spaCy nlp.pipe() ────────────
     # nlp.pipe() is spaCy's built-in batch processor. It is:
@@ -490,16 +490,14 @@ def run_pipeline(df, run_intent, intent_clf, spacy_model="en_core_web_sm"):
     print(f"\n  Module C: Dark pattern analysis via nlp.pipe() "
           f"(batch_size={batch_size}, {n_chunks} chunks)...")
 
-    nlp = spacy.load(spacy_model)
+    import spacy
+    nlp = spacy.load(spacy_model, disable=["ner", "lemmatizer"])
 
     # Disable unused pipeline components for speed
     texts = df["text"].tolist()
     chunk_ids = df["chunk_id"].tolist()
 
     results = []
-    with nlp.disable_pipes("ner", "lemmatizer") if "ner" in nlp.pipe_names else nlp.select_pipes(enable=["tok2vec", "tagger", "parser", "attribute_ruler", "senter"] if "parser" in nlp.pipe_names else []):
-        pass
-
     # Process all chunks in batches
     for i, doc in enumerate(nlp.pipe(texts, batch_size=batch_size)):
         tokens = [t for t in doc if not t.is_space]
@@ -659,7 +657,12 @@ def aggregate(df, supply_chain_data):
     """Collapse chunks to one row per company with the deep supply-chain block."""
     records = []
     for company, grp in df.groupby("company"):
-        ic = grp["intent_label"].value_counts(normalize=True)
+        labels = grp.loc[grp["intent_label"].isin(INTENT_LABELS), "intent_label"]
+        ic = labels.value_counts(normalize=True)
+
+        def intent_pct(label):
+            return round(100 * ic.get(label, 0), 1) if len(labels) else None
+
         category = grp["category"].iloc[0]
 
         entities = supply_chain_data.get(company, []) or []
@@ -691,12 +694,13 @@ def aggregate(df, supply_chain_data):
         # Purpose transparency
         n_vague = sum(1 for e in entities
                       if _purpose_is_vague(e.get("stated_purpose", "")))
-        pct_vague = round(100 * n_vague / total, 1) if total else 0.0
+        pct_vague = round(100 * n_vague / total, 1) if total else None
 
         # Cross-border
         n_xborder = sum(1 for e in entities
                         if e.get("cross_border_transfer") is True)
-        pct_xborder = round(100 * n_xborder / total, 1) if total else 0.0
+        known = sum(isinstance(e.get("cross_border_transfer"), bool) for e in entities)
+        pct_xborder = round(100 * n_xborder / known, 1) if known else None
 
         # No-data-detail ratio (only generic "personal information" or empty)
         n_nodata = sum(
@@ -708,7 +712,7 @@ def aggregate(df, supply_chain_data):
 
         # Composite headline: 0 = fully auditable, 100 = fully opaque.
         if total == 0:
-            opacity = 100.0
+            opacity = None
         else:
             generic_r = n_generic / total
             vague_r   = n_vague / total
@@ -717,8 +721,8 @@ def aggregate(df, supply_chain_data):
             opacity = round(100 * (0.35 * generic_r + 0.30 * vague_r
                                    + 0.20 * unknown_r + 0.15 * nodata_r), 1)
 
-        monetization = bool(buyers or trainers)
-        named_ratio  = round(n_named / total, 3) if total else 0.0
+        # A model role cannot establish payment or commercial intent.
+        named_ratio  = round(n_named / total, 3) if total else None
 
         sections = sorted(grp["section_heading"].unique())
 
@@ -732,11 +736,14 @@ def aggregate(df, supply_chain_data):
             "n_chunks":             len(grp),
             "n_sections":           grp["section_count"].iloc[0],
             "top_sections":         "; ".join(sections[:5]),
-            "pct_advertising":      round(ic.get("Targeted Advertising", 0)*100, 1),
-            "pct_functionality":    round(ic.get("Primary App Functionality", 0)*100, 1),
-            "pct_ai_training":      round(ic.get("AI Model Training", 0)*100, 1),
-            "pct_third_party_sale": round(ic.get("Third-Party Data Sale", 0)*100, 1),
-            "pct_security":         round(ic.get("Security and Fraud Prevention", 0)*100, 1),
+            "intent_classified":    len(labels),
+            "intent_coverage_pct":  round(100 * len(labels) / len(grp), 1),
+            "intent_status":        "complete" if len(labels) == len(grp) else "partial" if len(labels) else "unavailable",
+            "pct_advertising":      intent_pct("Targeted Advertising"),
+            "pct_functionality":    intent_pct("Primary App Functionality"),
+            "pct_ai_training":      intent_pct("AI Model Training"),
+            "pct_third_party_sale": intent_pct("Third-Party Data Sale"),
+            "pct_security":         intent_pct("Security and Fraud Prevention"),
             "avg_dark_score":       round(grp["dark_score"].mean(), 3),
             "avg_passive_ratio":    round(grp["passive_ratio"].mean(), 4),
             "avg_vague_density":    round(grp["vague_density"].mean(), 3),
@@ -752,13 +759,15 @@ def aggregate(df, supply_chain_data):
             "n_generic_entities":       n_generic,
             "named_entity_ratio":       named_ratio,
             "distinct_data_categories": len(distinct_cats),
-            "shares_location":          bucket_hit["shares_location"],
-            "shares_financial":         bucket_hit["shares_financial"],
-            "shares_contact_identity":  bucket_hit["shares_contact_identity"],
-            "shares_behavioral":        bucket_hit["shares_behavioral"],
-            "shares_sensitive":         bucket_hit["shares_sensitive"],
+            "shares_location":          bucket_hit["shares_location"] if distinct_cats else None,
+            "shares_financial":         bucket_hit["shares_financial"] if distinct_cats else None,
+            "shares_contact_identity":  bucket_hit["shares_contact_identity"] if distinct_cats else None,
+            "shares_behavioral":        bucket_hit["shares_behavioral"] if distinct_cats else None,
+            "shares_sensitive":         bucket_hit["shares_sensitive"] if distinct_cats else None,
             "pct_vague_purpose":        pct_vague,
-            "monetization_intent":      monetization,
+            "has_model_buyer_or_trainer": bool(buyers or trainers) if total else None,
+            "n_cross_border_known":     known,
+            "n_cross_border_unknown":   total - known,
             "n_cross_border":           n_xborder,
             "pct_cross_border":         pct_xborder,
             "supply_chain_opacity_score": opacity,
@@ -775,6 +784,9 @@ def aggregate(df, supply_chain_data):
 # ══════════════════════════════════════════════════════════════════════════════
 
 def make_figures(agg, output_dir):
+    import plotly.graph_objects as go
+    import plotly.express as px
+    from plotly.subplots import make_subplots
     os.makedirs(output_dir, exist_ok=True)
     n = len(agg)
 
@@ -862,11 +874,31 @@ def make_figures(agg, output_dir):
 # MAIN
 # ══════════════════════════════════════════════════════════════════════════════
 
+def export_companies(df, sc_data, reports_dir, output_dir):
+    """Also include reports that did not produce any eligible legacy chunks."""
+    notes = Path("research/notes.json")
+    tables = build(reports_dir, Path(output_dir) / "research",
+                   notes_path=notes if notes.exists() else None)
+    summary = pd.DataFrame(tables["companies"])
+    legacy = aggregate(df, sc_data)
+    agg = summary.merge(legacy, on=["company", "category"], how="left", validate="1:1")
+    agg["intent_status"] = agg["intent_status"].fillna("no_eligible_chunks")
+    # English readability and syntax models do not measure the Chinese report.
+    mask = agg.quality_flags.str.contains("limited_language_rules")
+    agg.loc[mask, ["grade_level", "reading_ease", "consent_model", "avg_dark_score",
+                   "avg_passive_ratio", "avg_vague_density", "avg_sent_depth"]] = None
+    write_table(Path(output_dir) / "company_aggregated.csv",
+                agg.astype(object).where(agg.notna(), None).to_dict("records"), list(agg.columns))
+    return agg
+
+
 def main():
     parser = argparse.ArgumentParser(description="Privacy Policy NLP Pipeline")
     parser.add_argument("--reports-dir", default=REPORTS_DIR)
     parser.add_argument("--output-dir",  default=OUTPUT_DIR)
     parser.add_argument("--skip-intent", action="store_true")
+    parser.add_argument("--reuse-chunks", type=Path,
+                        help="Rebuild summaries offline from the original chunks_analyzed.csv and adjacent chunks.csv")
     parser.add_argument("--hf-token",    default=None,
         help="HuggingFace token. Or set HF_TOKEN env var.")
     args = parser.parse_args()
@@ -876,7 +908,7 @@ def main():
     print("  Privacy Policy NLP Pipeline (Final)")
     print(f"  Workers  : {N_WORKERS}")
     print(f"  Reports  : {args.reports_dir}")
-    print(f"  Module A : {'SKIP' if args.skip_intent else 'HF bart-large-mnli'}")
+    print(f"  Module A : {'cached' if args.reuse_chunks else 'SKIP' if args.skip_intent else 'HF bart-large-mnli'}")
     print(f"  Module B : Read from JSON (Nemotron)")
     print(f"  Module C : spaCy dark patterns")
     print("=" * 65)
@@ -884,15 +916,31 @@ def main():
     # Phase 1
     print("\n[Phase 1] Ingesting + cleaning...")
     df, sc_data = load_json_reports(args.reports_dir)
+    if df.empty:
+        print("No eligible NLP chunks. Exporting the source-based research tables only.")
+        notes = Path("research/notes.json")
+        build(args.reports_dir, Path(args.output_dir) / "research",
+              notes_path=notes if notes.exists() else None)
+        return
+    if args.reuse_chunks:
+        cached = pd.read_csv(args.reuse_chunks)
+        original = pd.read_csv(args.reuse_chunks.with_name("chunks.csv"))
+        keys = ["company", "category", "chunk_id"]
+        # Refuse stale text even when filenames and chunk IDs are unchanged.
+        if not original[keys + ["text"]].equals(df[keys + ["text"]]):
+            parser.error("Cached chunks do not match the current input texts")
+        columns = ["intent_label", "intent_score", "dark_score", "passive_ratio",
+                   "vague_density", "avg_sent_depth"]
+        if not original[keys].equals(cached[keys]):
+            parser.error("Cached analyses do not match the source chunks")
+        df = df.merge(cached[keys + columns], on=keys, validate="1:1")
+        export_companies(df, sc_data, args.reports_dir, args.output_dir)
+        return
     df.to_csv(os.path.join(args.output_dir, "chunks.csv"),
               index=False, encoding="utf-8-sig")
 
     # Phase 2
     print("\n[Phase 2] Analysis...")
-    try:
-        spacy.load("en_core_web_sm")
-    except OSError:
-        raise OSError("Run: python -m spacy download en_core_web_sm")
 
     intent_clf = None
     if not args.skip_intent:
@@ -905,9 +953,7 @@ def main():
 
     # Phase 3
     print("\n[Phase 3] Aggregating...")
-    agg = aggregate(df, sc_data)
-    agg.to_csv(os.path.join(args.output_dir, "company_aggregated.csv"),
-               index=False, encoding="utf-8-sig")
+    agg = export_companies(df, sc_data, args.reports_dir, args.output_dir)
 
     # Entity-level long-form sidecar — one row per (company, third party).
     # This is the ML-training-friendly grain: relationship, data categories,
@@ -926,7 +972,7 @@ def main():
 
     # Key findings for essay
     print("\n" + "=" * 65)
-    print("  KEY FINDINGS FOR ESSAY")
+    print("  DESCRIPTIVE STATISTICS")
     print("=" * 65)
 
     print("\n  [1] Readability:")

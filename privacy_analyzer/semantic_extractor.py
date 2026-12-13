@@ -18,8 +18,7 @@
 
 import os
 import re
-import instructor
-from openai import OpenAI
+from functools import lru_cache
 from pydantic import BaseModel, Field
 from typing import List, Optional, Literal
 
@@ -45,6 +44,10 @@ def _trace(msg: str) -> None:
 
 
 class ThirdPartyEntity(BaseModel):
+    source_quote: str = Field(
+        min_length=10, max_length=800,
+        description="Verbatim continuous passage containing the recipient and disclosure.",
+    )
     third_party_name: str = Field(
         ...,
         description=(
@@ -89,32 +92,17 @@ class DataSupplyChain(BaseModel):
 
 MODEL_NAME = "nvidia/nemotron-3-super-120b-a12b"
 
-client = instructor.from_openai(
-    OpenAI(
+@lru_cache(maxsize=1)
+def _client():
+    import instructor
+    from openai import OpenAI
+
+    return instructor.from_openai(OpenAI(
         base_url="https://integrate.api.nvidia.com/v1",
-        api_key=os.environ.get(
-            "NVIDIA_API_KEY",
-            "***REMOVED***",
-        ),
-        # CRITICAL: without an explicit timeout the hosted Nemotron endpoint
-        # can leave a request open indefinitely (observed: a single chunk
-        # silently deadlocked the whole 33-company sweep with no exit code).
-        # A per-request timeout converts that hang into a raised exception,
-        # which _extract_one_chunk already degrades to [] — so one bad chunk
-        # costs ~its-data, not the entire run. 3 transport retries with
-        # backoff absorb transient 5xx/network blips loudly, not silently.
-        # Timeout tuned from measured latency. Legitimate Nemotron-120B
-        # structured extraction on a ~1100-word chunk runs ~50-120s (Equifax
-        # 3-chunk traces took 139-360s total). The earlier 75s value was BELOW
-        # legitimate latency and silently truncated 27 chunks corpus-wide
-        # (Equifax 8→0 entities). 300s sits well above real latency yet still
-        # catches a true infinite hang (the original deadlock was ~1 hour).
-        # max_retries=1 keeps a genuinely-bad chunk bounded (~10-12 min) so it
-        # degrades to [] without freezing the sweep.
+        api_key=os.environ["NVIDIA_API_KEY"],
         timeout=300.0,
         max_retries=1,
-    )
-)
+    ))
 
 
 # ==============================================================================
@@ -202,77 +190,31 @@ def _chunk_policy(full_text: str) -> List[str]:
 # 4. CROSS-CHUNK MERGE / DE-DUPLICATION
 # ==============================================================================
 
-_GENERIC_NAME_NORMALIZE = re.compile(r"[^a-z0-9 ]")
-
-
-def _norm_name(name: str) -> str:
-    n = _GENERIC_NAME_NORMALIZE.sub("", (name or "").lower()).strip()
-    n = re.sub(r"\s+", " ", n)
-    # collapse trivial plural / article noise so "partners" == "partner"
-    n = re.sub(r"\b(the|a|an|our|its|their)\b", "", n).strip()
-    return re.sub(r"s\b", "", n)  # crude singularization for dedupe keys only
-
-
-# relationship precedence when the same entity is classified differently in
-# different chunks — the more privacy-significant role wins.
-_REL_PRECEDENCE = {
-    "ai_trainer": 5,
-    "buyer": 4,
-    "joint_controller": 3,
-    "processor": 2,
-    "unknown": 1,
-}
+def _ground(rows, chunk, text):
+    """Reject unsupported quotes and retain exact offsets for accepted mentions."""
+    accepted = []
+    for item in rows:
+        quote = item.get("source_quote", "").strip()
+        name = item.get("third_party_name", "").strip()
+        if not quote or not name or quote not in chunk or quote not in text:
+            continue
+        if not re.search(r"(?<!\w)" + re.escape(name) + r"(?!\w)", quote, re.I):
+            continue
+        start = text.index(quote)
+        accepted.append(dict(item, source_quote=quote, source_start=start, source_end=start+len(quote)))
+    return accepted
 
 
 def _merge_entities(raw: List[dict]) -> List[dict]:
-    """Collapse duplicate entities seen across multiple chunks."""
-    merged: dict = {}
-    for e in raw:
-        name = (e.get("third_party_name") or "").strip()
-        if not name:
-            continue
-        key = (_norm_name(name), )
-        rel = e.get("relationship_type", "unknown") or "unknown"
-        cats = [c.strip() for c in (e.get("data_categories_shared") or []) if c and c.strip()]
-        purpose = (e.get("stated_purpose") or "").strip()
-        xborder = e.get("cross_border_transfer", None)
-
-        if key not in merged:
-            merged[key] = {
-                "third_party_name": name,
-                "relationship_type": rel,
-                "data_categories_shared": [],
-                "stated_purpose": purpose,
-                "cross_border_transfer": xborder,
-            }
-        m = merged[key]
-
-        # Prefer the longer / more specific surface name.
-        if len(name) > len(m["third_party_name"]):
-            m["third_party_name"] = name
-
-        # Highest-precedence relationship wins.
-        if _REL_PRECEDENCE.get(rel, 0) > _REL_PRECEDENCE.get(m["relationship_type"], 0):
-            m["relationship_type"] = rel
-
-        # Union of data categories (case-insensitive, order-preserving).
-        seen = {c.lower() for c in m["data_categories_shared"]}
-        for c in cats:
-            if c.lower() not in seen:
-                m["data_categories_shared"].append(c)
-                seen.add(c.lower())
-
-        # Keep the most informative stated purpose.
-        if len(purpose) > len(m["stated_purpose"]):
-            m["stated_purpose"] = purpose
-
-        # cross_border_transfer: any explicit True wins over None/False.
-        if xborder is True:
-            m["cross_border_transfer"] = True
-        elif xborder is False and m["cross_border_transfer"] is None:
-            m["cross_border_transfer"] = False
-
-    return list(merged.values())
+    """Deduplicate overlap without combining different roles or passages."""
+    seen = set()
+    rows = []
+    for item in raw:
+        key = (item["third_party_name"].casefold(), item["relationship_type"], item["source_quote"])
+        if key not in seen:
+            rows.append(item)
+            seen.add(key)
+    return rows
 
 
 # ==============================================================================
@@ -303,17 +245,10 @@ def _system_prompt(company_name: str) -> str:
         "first-party analytics, security scanning. Litmus: if the recipient "
         "would have to delete the data when the contract ends and cannot "
         "exploit it independently, it is a processor.\n"
-        "- 'buyer': receives the data to make ITS OWN independent decisions, "
-        "build or enrich ITS OWN profiles/models, monetize it, or sell/share "
-        "it onward. THIS EXPLICITLY INCLUDES: financial institutions or "
-        "lenders evaluating creditworthiness, insurers underwriting risk, "
-        "employers screening applicants, data brokers / data resellers / "
-        "'third-party data providers', advertisers, ad networks, marketers, "
-        "and any recipient performing credit, risk, fraud-scoring, or "
-        "background-check decisions for THEIR OWN business. If the recipient "
-        "uses the data for its own determinations, it is a 'buyer', NOT a "
-        "'processor' — even if the policy calls them a 'customer', 'client', "
-        "or 'partner'.\n"
+        "- 'buyer': the passage explicitly describes a purchase or sale of "
+        "data to this recipient. Independent use alone is insufficient. "
+        "Do not label legal disclosures, inbound sources, a sale of the "
+        "company or a statutory opt-out notice as evidence of a purchase.\n"
         "- 'ai_trainer': receives data specifically to train, fine-tune, or "
         "improve machine-learning / foundation / generative-AI models.\n"
         "- 'joint_controller': the recipient and the company TOGETHER decide "
@@ -325,20 +260,10 @@ def _system_prompt(company_name: str) -> str:
         "instead of guessing. NEVER invent a relationship. Do NOT use "
         "'processor' as a lazy default — 'unknown' is the correct fallback "
         "when the role is unclear.\n\n"
-        "CONTEXTUAL EXCEPTION (DATA-BROKER / BUREAU BUSINESS MODEL)\n"
-        f"If {company_name}'s core business involves selling data, profiles, "
-        "scores, or reports (e.g. credit bureaus, consumer-reporting agencies, "
-        "data brokers, identity/marketing-data vendors) AND the recipient is "
-        "described as a 'customer', 'client', 'subscriber', 'financial "
-        "institution', or an entity receiving 'reports', 'scores', 'data "
-        "products', or 'services', you MUST classify them as 'buyer'. In this "
-        "business model such recipients are the DESTINATION node of the data — "
-        "they receive it for their OWN independent business use (lending, "
-        "underwriting, screening, marketing). Do NOT downgrade these to "
-        "'unknown' merely because the passage is terse: the business model "
-        "itself supplies the missing context. This exception OVERRIDES the "
-        "'unknown' fallback, but never overrides a clearer 'processor' / "
-        "'joint_controller' / 'ai_trainer' signal in the passage.\n\n"
+        "Use only evidence in the passage. Never infer a role from "
+        "industry or company identity. Exclude denials and inbound-only sources. "
+        "For each row copy source_quote exactly, including the recipient name "
+        "and the language describing disclosure. Do not translate names or quotes.\n"
         "STRICT LOCAL ATTRIBUTION (ANTI-LAZINESS — CRITICAL)\n"
         "Only extract data categories that are EXPLICITLY linked to the "
         "SPECIFIC recipient in the CURRENT text passage. If the text says "
@@ -367,8 +292,8 @@ def _system_prompt(company_name: str) -> str:
         "'the user' as a third party. Only OUTSIDE organizations.\n"
         "2. If the passage names no external recipient, return an empty list. "
         "Do not fabricate entities to fill the schema.\n"
-        "3. Output every name and value in ENGLISH; translate/standardize "
-        "non-English text.\n"
+        "3. Keep names and quotations in the original language. Use English for "
+        "other fields.\n"
         "4. Be exhaustive on RECIPIENTS but conservative on ATTRIBUTION: list "
         "every distinct recipient, but only the data/purpose the passage "
         "actually ties to each one."
@@ -379,10 +304,10 @@ def _system_prompt(company_name: str) -> str:
 # 6. PUBLIC API
 # ==============================================================================
 
-def _extract_one_chunk(chunk: str, company_name: str) -> List[dict]:
-    """Run Nemotron on a single chunk. Failures degrade to [] (never raise)."""
+def _extract_one_chunk(chunk: str, company_name: str) -> Optional[List[dict]]:
+    """Return None for failed chunks, preserving successful empty lists."""
     try:
-        result = client.chat.completions.create(
+        result = _client().chat.completions.create(
             model=MODEL_NAME,
             response_model=DataSupplyChain,
             max_retries=1,
@@ -398,8 +323,8 @@ def _extract_one_chunk(chunk: str, company_name: str) -> List[dict]:
         )
         return [e.model_dump() for e in result.entities]
     except Exception as e:  # noqa: BLE001 — one bad chunk must not sink the company
-        print(f"      [!] chunk extraction failed: {str(e)[:140]}")
-        return []
+        print(f"      [!] chunk extraction failed: {type(e).__name__}")
+        return None
 
 
 def extract_supply_chain(text: str, company_name: str) -> dict:
@@ -418,8 +343,7 @@ def extract_supply_chain(text: str, company_name: str) -> dict:
     _trace("=" * 60)
     _trace(f"EXTRACT SUPPLY CHAIN :: {company_name}")
     _trace("=" * 60)
-    text = (text or "").strip()
-    if not text:
+    if not text or not text.strip():
         _trace("ABORT: empty text passed to extractor")
         return {"entities": []}
 
@@ -429,10 +353,18 @@ def extract_supply_chain(text: str, company_name: str) -> dict:
         return {"entities": []}
 
     raw: List[dict] = []
+    failures = []
+    rejected = 0
     for i, ch in enumerate(chunks, 1):
         print(f"      - supply-chain chunk {i}/{len(chunks)} "
               f"({len(ch.split())} words)")
-        raw.extend(_extract_one_chunk(ch, company_name))
+        result = _extract_one_chunk(ch, company_name)
+        if result is None:
+            failures.append(i)
+        else:
+            grounded = _ground(result, ch, text)
+            rejected += len(result) - len(grounded)
+            raw.extend(grounded)
 
     entities = _merge_entities(raw)
     _trace(f"raw entities={len(raw)}  ->  merged={len(entities)}")
@@ -444,6 +376,8 @@ def extract_supply_chain(text: str, company_name: str) -> dict:
         "entities": entities,
         "_meta": {
             "chunks_sent": len(chunks),
+            "chunks_failed": failures,
+            "rejected_unanchored": rejected,
             "raw_entities": len(raw),
             "merged_entities": len(entities),
         },

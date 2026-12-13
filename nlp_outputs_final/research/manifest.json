@@ -1,0 +1,50 @@
+{
+  "schema": "2.0.0",
+  "topics": [
+    "model_training",
+    "model_improvement",
+    "sale",
+    "sharing",
+    "non_user",
+    "control_limits",
+    "minors",
+    "external_sources",
+    "targeted_ads",
+    "profiling",
+    "biometrics",
+    "location",
+    "retention",
+    "deletion",
+    "retention_exception",
+    "gpc",
+    "dnt",
+    "opt_out",
+    "verification",
+    "transfer",
+    "transfer_safeguard",
+    "authority_access",
+    "business_transfer",
+    "deidentification",
+    "scope_exclusion"
+  ],
+  "rows": {
+    "cases": 46,
+    "evidence": 949,
+    "durations": 24,
+    "recipient_check": 231,
+    "topic_matrix": 825,
+    "control_context": 142,
+    "companies": 33
+  },
+  "annotation_sha256": "51920ec87ffa54215bece3f6a98501c691c13336dc5e8c77cf27b894d68d11aa",
+  "output_sha256": {
+    "cases": "c35f04f572a71dfc198214f70d9c91173651565dcad2c747a6c5eb13426269d7",
+    "evidence": "da0d7465e1c80ff16e75185fb2b6f83b0a74492a63af2e478b0e08c3914c7874",
+    "durations": "eeeee9e95fa798650542b4012b5521a7a87c49317ffc4c84f625dc82e77af6eb",
+    "recipient_check": "489f42641bef5a8642b18cba303be3d5ade315c0d07367da63b2ddb21804d800",
+    "topic_matrix": "2cee1d17fc59b8d19393cd38a15350ade4ab9de38806744031f20e19174ba7db",
+    "control_context": "a1a86aac8734facdecc07a0b559b6919785c7c3dadd3d194327f5cd8190eed9b",
+    "companies": "c628420e03471c1ca35b8992cd825d7b4b8ede2cb4045885eadf277c9f9a66a4"
+  },
+  "previous_text_sha256": {}
+}
