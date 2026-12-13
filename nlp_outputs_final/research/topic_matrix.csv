@@ -1,0 +1,826 @@
+﻿company,category,topic,status,unique_quotes,statements,conditional,denials,controls,limitations,other,sample_id
+Acxiom,Data Broker,model_training,no_match,0,0,0,0,0,0,0,
+Acxiom,Data Broker,model_improvement,no_match,0,0,0,0,0,0,0,
+Acxiom,Data Broker,sale,review_only,1,0,0,0,0,0,1,b1cb32683dff7df6217d
+Acxiom,Data Broker,sharing,conditional_cue,1,0,1,0,0,0,0,af01957ec0e71729ce79
+Acxiom,Data Broker,non_user,no_match,0,0,0,0,0,0,0,
+Acxiom,Data Broker,control_limits,no_match,0,0,0,0,0,0,0,
+Acxiom,Data Broker,minors,no_match,0,0,0,0,0,0,0,
+Acxiom,Data Broker,external_sources,review_only,1,0,0,0,0,0,1,a2459fdbcd994130881a
+Acxiom,Data Broker,targeted_ads,no_match,0,0,0,0,0,0,0,
+Acxiom,Data Broker,profiling,no_match,0,0,0,0,0,0,0,
+Acxiom,Data Broker,biometrics,no_match,0,0,0,0,0,0,0,
+Acxiom,Data Broker,location,statement_cue,2,1,1,0,0,0,0,b50a5e4e3abd2b5551e9
+Acxiom,Data Broker,retention,conditional_cue,1,0,1,0,0,0,0,45c92dfa93da37858638
+Acxiom,Data Broker,deletion,conditional_cue,2,0,2,0,0,0,0,9e883019afd37ca4cf57
+Acxiom,Data Broker,retention_exception,conditional_cue,1,0,1,0,0,0,0,b0cf00569210b8e56351
+Acxiom,Data Broker,gpc,no_match,0,0,0,0,0,0,0,
+Acxiom,Data Broker,dnt,no_match,0,0,0,0,0,0,0,
+Acxiom,Data Broker,opt_out,review_only,1,0,0,0,0,0,1,7873eba91267cdabf102
+Acxiom,Data Broker,verification,control_cue,3,0,0,0,3,0,0,1f712244f3bbd272dba2
+Acxiom,Data Broker,transfer,review_only,1,0,0,0,0,0,1,15ca924e69f359b138cb
+Acxiom,Data Broker,transfer_safeguard,no_match,0,0,0,0,0,0,0,
+Acxiom,Data Broker,authority_access,conditional_cue,1,0,1,0,0,0,0,bb8ad43c05968e6109d4
+Acxiom,Data Broker,business_transfer,no_match,0,0,0,0,0,0,0,
+Acxiom,Data Broker,deidentification,statement_cue,1,1,0,0,0,0,0,3b46a5a6e2829a7e4b09
+Acxiom,Data Broker,scope_exclusion,no_match,0,0,0,0,0,0,0,
+Airbnb,Platform,model_training,no_match,0,0,0,0,0,0,0,
+Airbnb,Platform,model_improvement,no_match,0,0,0,0,0,0,0,
+Airbnb,Platform,sale,no_match,0,0,0,0,0,0,0,
+Airbnb,Platform,sharing,no_match,0,0,0,0,0,0,0,
+Airbnb,Platform,non_user,no_match,0,0,0,0,0,0,0,
+Airbnb,Platform,control_limits,no_match,0,0,0,0,0,0,0,
+Airbnb,Platform,minors,no_match,0,0,0,0,0,0,0,
+Airbnb,Platform,external_sources,statement_cue,1,1,0,0,0,0,0,1486abf1179ad56fc032
+Airbnb,Platform,targeted_ads,no_match,0,0,0,0,0,0,0,
+Airbnb,Platform,profiling,no_match,0,0,0,0,0,0,0,
+Airbnb,Platform,biometrics,conditional_cue,3,0,1,0,0,0,2,d60196dcabf9ef66925a
+Airbnb,Platform,location,conditional_cue,3,0,3,0,0,0,0,b50073db13bd3fce9ab3
+Airbnb,Platform,retention,no_match,0,0,0,0,0,0,0,
+Airbnb,Platform,deletion,no_match,0,0,0,0,0,0,0,
+Airbnb,Platform,retention_exception,no_match,0,0,0,0,0,0,0,
+Airbnb,Platform,gpc,no_match,0,0,0,0,0,0,0,
+Airbnb,Platform,dnt,no_match,0,0,0,0,0,0,0,
+Airbnb,Platform,opt_out,no_match,0,0,0,0,0,0,0,
+Airbnb,Platform,verification,review_only,1,0,0,0,0,0,1,d69cd95b36f633ca89fd
+Airbnb,Platform,transfer,no_match,0,0,0,0,0,0,0,
+Airbnb,Platform,transfer_safeguard,no_match,0,0,0,0,0,0,0,
+Airbnb,Platform,authority_access,no_match,0,0,0,0,0,0,0,
+Airbnb,Platform,business_transfer,no_match,0,0,0,0,0,0,0,
+Airbnb,Platform,deidentification,no_match,0,0,0,0,0,0,0,
+Airbnb,Platform,scope_exclusion,no_match,0,0,0,0,0,0,0,
+Amazon,Big Tech,model_training,no_match,0,0,0,0,0,0,0,
+Amazon,Big Tech,model_improvement,no_match,0,0,0,0,0,0,0,
+Amazon,Big Tech,sale,denial_cue,1,0,0,1,0,0,0,04548b0e53713ae59792
+Amazon,Big Tech,sharing,review_only,1,0,0,0,0,0,1,6f278b69808d75b052fc
+Amazon,Big Tech,non_user,no_match,0,0,0,0,0,0,0,
+Amazon,Big Tech,control_limits,no_match,0,0,0,0,0,0,0,
+Amazon,Big Tech,minors,denial_cue,1,0,0,1,0,0,0,e93c326c2bd14ce7c723
+Amazon,Big Tech,external_sources,no_match,0,0,0,0,0,0,0,
+Amazon,Big Tech,targeted_ads,conditional_cue,2,0,1,0,1,0,0,6d98dd7ed430fbf12ef8
+Amazon,Big Tech,profiling,denial_cue,2,0,0,1,0,0,1,e52386668a64c6c74df8
+Amazon,Big Tech,biometrics,conditional_cue,2,0,2,0,0,0,0,9c3686a695e57e062434
+Amazon,Big Tech,location,conditional_cue,2,0,2,0,0,0,0,8b97c492088efad4d53f
+Amazon,Big Tech,retention,conditional_cue,1,0,1,0,0,0,0,50da131e35a5c86104ab
+Amazon,Big Tech,deletion,conditional_cue,1,0,1,0,0,0,0,84f728b986ac2dece4fa
+Amazon,Big Tech,retention_exception,no_match,0,0,0,0,0,0,0,
+Amazon,Big Tech,gpc,control_cue,1,0,0,0,1,0,0,af798f42d1adff39272f
+Amazon,Big Tech,dnt,no_match,0,0,0,0,0,0,0,
+Amazon,Big Tech,opt_out,control_cue,2,0,0,0,2,0,0,daa1ed2440fc8a0d5ffb
+Amazon,Big Tech,verification,denial_cue,5,0,0,1,4,0,0,4fbeb65f0128e9e32e95
+Amazon,Big Tech,transfer,no_match,0,0,0,0,0,0,0,
+Amazon,Big Tech,transfer_safeguard,no_match,0,0,0,0,0,0,0,
+Amazon,Big Tech,authority_access,no_match,0,0,0,0,0,0,0,
+Amazon,Big Tech,business_transfer,no_match,0,0,0,0,0,0,0,
+Amazon,Big Tech,deidentification,conditional_cue,3,0,2,0,0,0,1,2e78bb5fb0f54afac259
+Amazon,Big Tech,scope_exclusion,no_match,0,0,0,0,0,0,0,
+Anthropic,AI,model_training,statement_cue,10,1,4,0,0,1,4,14805e994b99313af483
+Anthropic,AI,model_improvement,limitation_cue,2,0,0,0,0,1,1,98496f33e8604194a470
+Anthropic,AI,sale,denial_cue,1,0,0,1,0,0,0,d8184eb517403aa465b2
+Anthropic,AI,sharing,statement_cue,3,1,2,0,0,0,0,2e45ccf0fa964fa729eb
+Anthropic,AI,non_user,review_only,3,0,0,0,0,0,3,d0db4d1e8e892d1c092f
+Anthropic,AI,control_limits,limitation_cue,2,0,0,0,0,2,0,f83c63be9931fd9777a5
+Anthropic,AI,minors,compare_scope,2,0,1,1,0,0,0,51570e046ea2cb8fd9c6
+Anthropic,AI,external_sources,statement_cue,2,1,0,0,0,0,1,7fab24db1591f3e55c8d
+Anthropic,AI,targeted_ads,control_cue,1,0,0,0,1,0,0,68217e2ebefc2b980dc2
+Anthropic,AI,profiling,control_cue,2,0,0,0,1,0,1,7a756b265279c0ded7cf
+Anthropic,AI,biometrics,no_match,0,0,0,0,0,0,0,
+Anthropic,AI,location,no_match,0,0,0,0,0,0,0,
+Anthropic,AI,retention,statement_cue,1,1,0,0,0,0,0,069673962bab21d6edc2
+Anthropic,AI,deletion,statement_cue,3,1,2,0,0,0,0,02398ae837c97f40a1fe
+Anthropic,AI,retention_exception,conditional_cue,1,0,1,0,0,0,0,f4d90eff1eac41adcbcc
+Anthropic,AI,gpc,statement_cue,1,1,0,0,0,0,0,f3833c7653b3271154b9
+Anthropic,AI,dnt,no_match,0,0,0,0,0,0,0,
+Anthropic,AI,opt_out,control_cue,10,0,0,0,8,0,2,028baab08209516403ed
+Anthropic,AI,verification,control_cue,1,0,0,0,1,0,0,892990a22b2f19f56712
+Anthropic,AI,transfer,statement_cue,6,1,2,0,0,0,3,ede9abe45d53d2204c6e
+Anthropic,AI,transfer_safeguard,statement_cue,4,1,1,0,0,0,2,8ba77ce1bc185441e6f5
+Anthropic,AI,authority_access,no_match,0,0,0,0,0,0,0,
+Anthropic,AI,business_transfer,conditional_cue,1,0,1,0,0,0,0,d56500df07da22e3edbf
+Anthropic,AI,deidentification,conditional_cue,5,0,3,0,1,0,1,be1efe4b32965ff6cc9e
+Anthropic,AI,scope_exclusion,no_match,0,0,0,0,0,0,0,
+Apple,Big Tech,model_training,no_match,0,0,0,0,0,0,0,
+Apple,Big Tech,model_improvement,no_match,0,0,0,0,0,0,0,
+Apple,Big Tech,sale,no_match,0,0,0,0,0,0,0,
+Apple,Big Tech,sharing,denial_cue,1,0,0,1,0,0,0,4cc24ab8b1e28cf90a9f
+Apple,Big Tech,non_user,no_match,0,0,0,0,0,0,0,
+Apple,Big Tech,control_limits,no_match,0,0,0,0,0,0,0,
+Apple,Big Tech,minors,no_match,0,0,0,0,0,0,0,
+Apple,Big Tech,external_sources,denial_cue,1,0,0,1,0,0,0,80812d4de487090e8127
+Apple,Big Tech,targeted_ads,conditional_cue,4,0,3,0,0,0,1,2ea2dd5c9d6032284e22
+Apple,Big Tech,profiling,no_match,0,0,0,0,0,0,0,
+Apple,Big Tech,biometrics,no_match,0,0,0,0,0,0,0,
+Apple,Big Tech,location,no_match,0,0,0,0,0,0,0,
+Apple,Big Tech,retention,no_match,0,0,0,0,0,0,0,
+Apple,Big Tech,deletion,no_match,0,0,0,0,0,0,0,
+Apple,Big Tech,retention_exception,no_match,0,0,0,0,0,0,0,
+Apple,Big Tech,gpc,no_match,0,0,0,0,0,0,0,
+Apple,Big Tech,dnt,no_match,0,0,0,0,0,0,0,
+Apple,Big Tech,opt_out,no_match,0,0,0,0,0,0,0,
+Apple,Big Tech,verification,no_match,0,0,0,0,0,0,0,
+Apple,Big Tech,transfer,no_match,0,0,0,0,0,0,0,
+Apple,Big Tech,transfer_safeguard,no_match,0,0,0,0,0,0,0,
+Apple,Big Tech,authority_access,no_match,0,0,0,0,0,0,0,
+Apple,Big Tech,business_transfer,no_match,0,0,0,0,0,0,0,
+Apple,Big Tech,deidentification,no_match,0,0,0,0,0,0,0,
+Apple,Big Tech,scope_exclusion,no_match,0,0,0,0,0,0,0,
+Brave,Privacy-First,model_training,denial_cue,2,0,0,2,0,0,0,8886269474ee1f6131fa
+Brave,Privacy-First,model_improvement,no_match,0,0,0,0,0,0,0,
+Brave,Privacy-First,sale,denial_cue,2,0,0,2,0,0,0,7a608daab2a8c06fb59b
+Brave,Privacy-First,sharing,no_match,0,0,0,0,0,0,0,
+Brave,Privacy-First,non_user,no_match,0,0,0,0,0,0,0,
+Brave,Privacy-First,control_limits,no_match,0,0,0,0,0,0,0,
+Brave,Privacy-First,minors,no_match,0,0,0,0,0,0,0,
+Brave,Privacy-First,external_sources,no_match,0,0,0,0,0,0,0,
+Brave,Privacy-First,targeted_ads,no_match,0,0,0,0,0,0,0,
+Brave,Privacy-First,profiling,control_cue,1,0,0,0,1,0,0,1b3586d1a8090c76d953
+Brave,Privacy-First,biometrics,no_match,0,0,0,0,0,0,0,
+Brave,Privacy-First,location,no_match,0,0,0,0,0,0,0,
+Brave,Privacy-First,retention,conditional_cue,7,0,4,0,0,0,3,948f74f3bcc0d8240413
+Brave,Privacy-First,deletion,statement_cue,5,3,2,0,0,0,0,1aa8db8e0fb6643b5744
+Brave,Privacy-First,retention_exception,no_match,0,0,0,0,0,0,0,
+Brave,Privacy-First,gpc,no_match,0,0,0,0,0,0,0,
+Brave,Privacy-First,dnt,no_match,0,0,0,0,0,0,0,
+Brave,Privacy-First,opt_out,control_cue,3,0,0,0,3,0,0,f83947824e2ab21aa326
+Brave,Privacy-First,verification,control_cue,1,0,0,0,1,0,0,7f2d0d5be455454d0b6b
+Brave,Privacy-First,transfer,no_match,0,0,0,0,0,0,0,
+Brave,Privacy-First,transfer_safeguard,no_match,0,0,0,0,0,0,0,
+Brave,Privacy-First,authority_access,no_match,0,0,0,0,0,0,0,
+Brave,Privacy-First,business_transfer,no_match,0,0,0,0,0,0,0,
+Brave,Privacy-First,deidentification,statement_cue,3,2,0,0,0,0,1,e05f5d8b2296edf57285
+Brave,Privacy-First,scope_exclusion,no_match,0,0,0,0,0,0,0,
+Cohere,AI,model_training,denial_cue,3,0,0,1,0,0,2,62ef02ebb977fb6314d3
+Cohere,AI,model_improvement,statement_cue,2,1,0,0,0,0,1,e79bb4da0d02ea07301d
+Cohere,AI,sale,denial_cue,3,0,0,2,0,0,1,052cd7dfa32f719f7ae7
+Cohere,AI,sharing,conditional_cue,2,0,1,0,0,0,1,03969393cfc6aac993dc
+Cohere,AI,non_user,no_match,0,0,0,0,0,0,0,
+Cohere,AI,control_limits,limitation_cue,4,0,0,0,0,4,0,ed236d8749937c4f9797
+Cohere,AI,minors,denial_cue,1,0,0,1,0,0,0,19b4e98c25939085d0a5
+Cohere,AI,external_sources,conditional_cue,4,0,4,0,0,0,0,2d78d59c7d6906e55239
+Cohere,AI,targeted_ads,statement_cue,11,1,2,0,3,0,5,8b2da900061be0a9262b
+Cohere,AI,profiling,control_cue,1,0,0,0,1,0,0,42ed57b50486adf7747e
+Cohere,AI,biometrics,no_match,0,0,0,0,0,0,0,
+Cohere,AI,location,conditional_cue,2,0,1,0,0,0,1,61f9307b2c636f3bb5ce
+Cohere,AI,retention,statement_cue,5,2,3,0,0,0,0,c2e8d0b8361d6f2da540
+Cohere,AI,deletion,statement_cue,7,1,3,0,3,0,0,30d648b4d9c7c6cf66ca
+Cohere,AI,retention_exception,statement_cue,1,1,0,0,0,0,0,dc2bba3c983d1bd8cdf2
+Cohere,AI,gpc,statement_cue,2,1,1,0,0,0,0,5e1528ef4d1949503241
+Cohere,AI,dnt,no_match,0,0,0,0,0,0,0,
+Cohere,AI,opt_out,control_cue,20,0,0,0,20,0,0,33f96cef27dea075f653
+Cohere,AI,verification,no_match,0,0,0,0,0,0,0,
+Cohere,AI,transfer,conditional_cue,5,0,2,0,0,0,3,f99cabb741880d79d68b
+Cohere,AI,transfer_safeguard,conditional_cue,2,0,1,0,0,0,1,6e759725a2227084c984
+Cohere,AI,authority_access,conditional_cue,2,0,2,0,0,0,0,f971376c2d83b6204ac6
+Cohere,AI,business_transfer,conditional_cue,1,0,1,0,0,0,0,0cccf7f67be63f4b9269
+Cohere,AI,deidentification,conditional_cue,3,0,2,0,0,0,1,7832c29dddb1a63e697d
+Cohere,AI,scope_exclusion,limitation_cue,3,0,0,0,0,3,0,e4f76607ed6160184318
+DuckDuckGo,Privacy-First,model_training,no_match,0,0,0,0,0,0,0,
+DuckDuckGo,Privacy-First,model_improvement,no_match,0,0,0,0,0,0,0,
+DuckDuckGo,Privacy-First,sale,denial_cue,2,0,0,2,0,0,0,21e6a7aa282f747d9abe
+DuckDuckGo,Privacy-First,sharing,no_match,0,0,0,0,0,0,0,
+DuckDuckGo,Privacy-First,non_user,no_match,0,0,0,0,0,0,0,
+DuckDuckGo,Privacy-First,control_limits,no_match,0,0,0,0,0,0,0,
+DuckDuckGo,Privacy-First,minors,denial_cue,1,0,0,1,0,0,0,fce413c3cfb581c41851
+DuckDuckGo,Privacy-First,external_sources,no_match,0,0,0,0,0,0,0,
+DuckDuckGo,Privacy-First,targeted_ads,no_match,0,0,0,0,0,0,0,
+DuckDuckGo,Privacy-First,profiling,no_match,0,0,0,0,0,0,0,
+DuckDuckGo,Privacy-First,biometrics,no_match,0,0,0,0,0,0,0,
+DuckDuckGo,Privacy-First,location,statement_cue,1,1,0,0,0,0,0,87d3f25a4d73ce39e4f9
+DuckDuckGo,Privacy-First,retention,no_match,0,0,0,0,0,0,0,
+DuckDuckGo,Privacy-First,deletion,conditional_cue,2,0,1,0,0,0,1,9fea42071db0924d5680
+DuckDuckGo,Privacy-First,retention_exception,conditional_cue,1,0,1,0,0,0,0,38d3a74ae60ecaa33218
+DuckDuckGo,Privacy-First,gpc,no_match,0,0,0,0,0,0,0,
+DuckDuckGo,Privacy-First,dnt,no_match,0,0,0,0,0,0,0,
+DuckDuckGo,Privacy-First,opt_out,control_cue,2,0,0,0,1,0,1,0ed68812bfe142431e9d
+DuckDuckGo,Privacy-First,verification,no_match,0,0,0,0,0,0,0,
+DuckDuckGo,Privacy-First,transfer,conditional_cue,2,0,2,0,0,0,0,bd735b085c11f422e0c9
+DuckDuckGo,Privacy-First,transfer_safeguard,no_match,0,0,0,0,0,0,0,
+DuckDuckGo,Privacy-First,authority_access,no_match,0,0,0,0,0,0,0,
+DuckDuckGo,Privacy-First,business_transfer,no_match,0,0,0,0,0,0,0,
+DuckDuckGo,Privacy-First,deidentification,no_match,0,0,0,0,0,0,0,
+DuckDuckGo,Privacy-First,scope_exclusion,no_match,0,0,0,0,0,0,0,
+Equifax,Data Broker,model_training,no_match,0,0,0,0,0,0,0,
+Equifax,Data Broker,model_improvement,no_match,0,0,0,0,0,0,0,
+Equifax,Data Broker,sale,denial_cue,6,0,0,1,3,0,2,a6e7025f1b5321f50d5f
+Equifax,Data Broker,sharing,conditional_cue,1,0,1,0,0,0,0,e4a2afbbf5d7f42d2b91
+Equifax,Data Broker,non_user,no_match,0,0,0,0,0,0,0,
+Equifax,Data Broker,control_limits,no_match,0,0,0,0,0,0,0,
+Equifax,Data Broker,minors,denial_cue,1,0,0,1,0,0,0,be9bc2298abff30b8a68
+Equifax,Data Broker,external_sources,no_match,0,0,0,0,0,0,0,
+Equifax,Data Broker,targeted_ads,no_match,0,0,0,0,0,0,0,
+Equifax,Data Broker,profiling,review_only,1,0,0,0,0,0,1,e45c20c77af900400a55
+Equifax,Data Broker,biometrics,review_only,2,0,0,0,0,0,2,3514aed134f80bcb2bd3
+Equifax,Data Broker,location,review_only,2,0,0,0,0,0,2,6d67b2014fe85f931c56
+Equifax,Data Broker,retention,review_only,1,0,0,0,0,0,1,d20ac1deb8b9e6205c7b
+Equifax,Data Broker,deletion,conditional_cue,3,0,2,0,0,0,1,c25f2ab08029a4fc12d4
+Equifax,Data Broker,retention_exception,conditional_cue,1,0,1,0,0,0,0,aaf29e922ced6e864d73
+Equifax,Data Broker,gpc,no_match,0,0,0,0,0,0,0,
+Equifax,Data Broker,dnt,no_match,0,0,0,0,0,0,0,
+Equifax,Data Broker,opt_out,control_cue,7,0,0,0,7,0,0,fa622d8d8450d44ef8ec
+Equifax,Data Broker,verification,control_cue,4,0,0,0,4,0,0,f017f6eb622130d0fcb9
+Equifax,Data Broker,transfer,no_match,0,0,0,0,0,0,0,
+Equifax,Data Broker,transfer_safeguard,no_match,0,0,0,0,0,0,0,
+Equifax,Data Broker,authority_access,statement_cue,5,1,0,0,0,0,4,feb451e19edddbb0cb9a
+Equifax,Data Broker,business_transfer,no_match,0,0,0,0,0,0,0,
+Equifax,Data Broker,deidentification,no_match,0,0,0,0,0,0,0,
+Equifax,Data Broker,scope_exclusion,no_match,0,0,0,0,0,0,0,
+Experian,Data Broker,model_training,no_match,0,0,0,0,0,0,0,
+Experian,Data Broker,model_improvement,no_match,0,0,0,0,0,0,0,
+Experian,Data Broker,sale,compare_scope,2,1,0,1,0,0,0,135dd4c327419eac3a1d
+Experian,Data Broker,sharing,statement_cue,1,1,0,0,0,0,0,21538e49de577e68986f
+Experian,Data Broker,non_user,no_match,0,0,0,0,0,0,0,
+Experian,Data Broker,control_limits,no_match,0,0,0,0,0,0,0,
+Experian,Data Broker,minors,denial_cue,1,0,0,1,0,0,0,cd70668f1f4abac4c9d3
+Experian,Data Broker,external_sources,no_match,0,0,0,0,0,0,0,
+Experian,Data Broker,targeted_ads,conditional_cue,7,0,1,0,5,0,1,133a8d6ebba83156daf3
+Experian,Data Broker,profiling,denial_cue,2,0,0,1,1,0,0,3873908fd4714b318ca0
+Experian,Data Broker,biometrics,no_match,0,0,0,0,0,0,0,
+Experian,Data Broker,location,no_match,0,0,0,0,0,0,0,
+Experian,Data Broker,retention,conditional_cue,1,0,1,0,0,0,0,8e53d2b9f9d2d0f11424
+Experian,Data Broker,deletion,control_cue,1,0,0,0,1,0,0,2dafa43a523ab7a0ca72
+Experian,Data Broker,retention_exception,conditional_cue,1,0,1,0,0,0,0,97a6f80f37596db1cc4b
+Experian,Data Broker,gpc,conditional_cue,2,0,1,0,1,0,0,db27657a844ea89d1f8c
+Experian,Data Broker,dnt,no_match,0,0,0,0,0,0,0,
+Experian,Data Broker,opt_out,denial_cue,14,0,0,1,13,0,0,d6f24e6d912a915819bf
+Experian,Data Broker,verification,control_cue,9,0,0,0,9,0,0,fe6625f89a626038554d
+Experian,Data Broker,transfer,no_match,0,0,0,0,0,0,0,
+Experian,Data Broker,transfer_safeguard,no_match,0,0,0,0,0,0,0,
+Experian,Data Broker,authority_access,no_match,0,0,0,0,0,0,0,
+Experian,Data Broker,business_transfer,no_match,0,0,0,0,0,0,0,
+Experian,Data Broker,deidentification,statement_cue,3,2,1,0,0,0,0,7a0541fba5253fe3ffe6
+Experian,Data Broker,scope_exclusion,no_match,0,0,0,0,0,0,0,
+Google,Big Tech,model_training,conditional_cue,1,0,1,0,0,0,0,03366a015c36a65bf2e0
+Google,Big Tech,model_improvement,no_match,0,0,0,0,0,0,0,
+Google,Big Tech,sale,no_match,0,0,0,0,0,0,0,
+Google,Big Tech,sharing,statement_cue,2,1,1,0,0,0,0,5370e887a2e124ea7a4d
+Google,Big Tech,non_user,no_match,0,0,0,0,0,0,0,
+Google,Big Tech,control_limits,no_match,0,0,0,0,0,0,0,
+Google,Big Tech,minors,no_match,0,0,0,0,0,0,0,
+Google,Big Tech,external_sources,conditional_cue,1,0,1,0,0,0,0,a0f378d1d7d564cc5a7d
+Google,Big Tech,targeted_ads,compare_scope,4,0,3,1,0,0,0,0e7a6b19a0fb8be8a870
+Google,Big Tech,profiling,no_match,0,0,0,0,0,0,0,
+Google,Big Tech,biometrics,no_match,0,0,0,0,0,0,0,
+Google,Big Tech,location,conditional_cue,5,0,3,0,0,0,2,d80746f26f5ee2c966ca
+Google,Big Tech,retention,no_match,0,0,0,0,0,0,0,
+Google,Big Tech,deletion,conditional_cue,2,0,2,0,0,0,0,61aa30079ecb82fcd99b
+Google,Big Tech,retention_exception,no_match,0,0,0,0,0,0,0,
+Google,Big Tech,gpc,no_match,0,0,0,0,0,0,0,
+Google,Big Tech,dnt,no_match,0,0,0,0,0,0,0,
+Google,Big Tech,opt_out,no_match,0,0,0,0,0,0,0,
+Google,Big Tech,verification,control_cue,1,0,0,0,1,0,0,bee30ffbfa9413623339
+Google,Big Tech,transfer,no_match,0,0,0,0,0,0,0,
+Google,Big Tech,transfer_safeguard,no_match,0,0,0,0,0,0,0,
+Google,Big Tech,authority_access,no_match,0,0,0,0,0,0,0,
+Google,Big Tech,business_transfer,no_match,0,0,0,0,0,0,0,
+Google,Big Tech,deidentification,no_match,0,0,0,0,0,0,0,
+Google,Big Tech,scope_exclusion,no_match,0,0,0,0,0,0,0,
+HuggingFace,AI,model_training,no_match,0,0,0,0,0,0,0,
+HuggingFace,AI,model_improvement,no_match,0,0,0,0,0,0,0,
+HuggingFace,AI,sale,denial_cue,1,0,0,1,0,0,0,608f83372d712349b9c4
+HuggingFace,AI,sharing,conditional_cue,3,0,3,0,0,0,0,ce1fa244d1a5fee363d6
+HuggingFace,AI,non_user,no_match,0,0,0,0,0,0,0,
+HuggingFace,AI,control_limits,no_match,0,0,0,0,0,0,0,
+HuggingFace,AI,minors,compare_scope,4,1,1,1,0,0,1,8e332b55d5cf7c38e902
+HuggingFace,AI,external_sources,conditional_cue,1,0,1,0,0,0,0,b65cae92407d4a825f40
+HuggingFace,AI,targeted_ads,no_match,0,0,0,0,0,0,0,
+HuggingFace,AI,profiling,no_match,0,0,0,0,0,0,0,
+HuggingFace,AI,biometrics,no_match,0,0,0,0,0,0,0,
+HuggingFace,AI,location,no_match,0,0,0,0,0,0,0,
+HuggingFace,AI,retention,statement_cue,1,1,0,0,0,0,0,4dd5f43f46b1f6151b2e
+HuggingFace,AI,deletion,conditional_cue,1,0,1,0,0,0,0,b67183e85cdba0352b58
+HuggingFace,AI,retention_exception,statement_cue,1,1,0,0,0,0,0,b6e12cefad944ec8a284
+HuggingFace,AI,gpc,no_match,0,0,0,0,0,0,0,
+HuggingFace,AI,dnt,statement_cue,2,2,0,0,0,0,0,0927bc4fc7a3a413eab1
+HuggingFace,AI,opt_out,control_cue,2,0,0,0,2,0,0,6f8ca8982e8a258da3b1
+HuggingFace,AI,verification,no_match,0,0,0,0,0,0,0,
+HuggingFace,AI,transfer,conditional_cue,3,0,2,0,0,0,1,19b77c318f59ed31b2f5
+HuggingFace,AI,transfer_safeguard,no_match,0,0,0,0,0,0,0,
+HuggingFace,AI,authority_access,control_cue,1,0,0,0,1,0,0,13e032489ff50044fcb6
+HuggingFace,AI,business_transfer,conditional_cue,1,0,1,0,0,0,0,0896559b17630b9b5789
+HuggingFace,AI,deidentification,denial_cue,1,0,0,1,0,0,0,63e99bb5ba0ad0bc43a5
+HuggingFace,AI,scope_exclusion,no_match,0,0,0,0,0,0,0,
+IBM,Big Tech,model_training,no_match,0,0,0,0,0,0,0,
+IBM,Big Tech,model_improvement,no_match,0,0,0,0,0,0,0,
+IBM,Big Tech,sale,no_match,0,0,0,0,0,0,0,
+IBM,Big Tech,sharing,conditional_cue,2,0,2,0,0,0,0,74a86033f90bfe9364e8
+IBM,Big Tech,non_user,no_match,0,0,0,0,0,0,0,
+IBM,Big Tech,control_limits,no_match,0,0,0,0,0,0,0,
+IBM,Big Tech,minors,no_match,0,0,0,0,0,0,0,
+IBM,Big Tech,external_sources,conditional_cue,1,0,1,0,0,0,0,4959ae42bcb3b0a28742
+IBM,Big Tech,targeted_ads,statement_cue,5,1,2,0,2,0,0,ef596443fca8f1c53f23
+IBM,Big Tech,profiling,no_match,0,0,0,0,0,0,0,
+IBM,Big Tech,biometrics,no_match,0,0,0,0,0,0,0,
+IBM,Big Tech,location,conditional_cue,1,0,1,0,0,0,0,16aab85da0b0d734bfbc
+IBM,Big Tech,retention,statement_cue,2,1,0,0,0,0,1,93a0f234f2079097b84d
+IBM,Big Tech,deletion,conditional_cue,2,0,1,0,1,0,0,b622b9088e69049d0f3f
+IBM,Big Tech,retention_exception,statement_cue,3,2,1,0,0,0,0,f407bb8b63f028a3b1ef
+IBM,Big Tech,gpc,no_match,0,0,0,0,0,0,0,
+IBM,Big Tech,dnt,no_match,0,0,0,0,0,0,0,
+IBM,Big Tech,opt_out,control_cue,5,0,0,0,5,0,0,067f7af774a98416248d
+IBM,Big Tech,verification,control_cue,1,0,0,0,1,0,0,63682b3b94b19831a3f1
+IBM,Big Tech,transfer,conditional_cue,1,0,1,0,0,0,0,163b338897f6459c7a11
+IBM,Big Tech,transfer_safeguard,review_only,5,0,0,0,0,0,5,ee9169a58747a30ab103
+IBM,Big Tech,authority_access,conditional_cue,1,0,1,0,0,0,0,dff3c271793984cecc5c
+IBM,Big Tech,business_transfer,review_only,1,0,0,0,0,0,1,ffffaf14ace4a57e4985
+IBM,Big Tech,deidentification,conditional_cue,2,0,1,0,0,0,1,2e3e660d060a2b893c30
+IBM,Big Tech,scope_exclusion,no_match,0,0,0,0,0,0,0,
+LinkedIn,Social,model_training,conditional_cue,1,0,1,0,0,0,0,55ef46b1b323763e0c2d
+LinkedIn,Social,model_improvement,no_match,0,0,0,0,0,0,0,
+LinkedIn,Social,sale,no_match,0,0,0,0,0,0,0,
+LinkedIn,Social,sharing,no_match,0,0,0,0,0,0,0,
+LinkedIn,Social,non_user,statement_cue,1,1,0,0,0,0,0,0a328b17f5aed4bbca12
+LinkedIn,Social,control_limits,no_match,0,0,0,0,0,0,0,
+LinkedIn,Social,minors,no_match,0,0,0,0,0,0,0,
+LinkedIn,Social,external_sources,no_match,0,0,0,0,0,0,0,
+LinkedIn,Social,targeted_ads,statement_cue,2,2,0,0,0,0,0,5fdcb73592c025c3d920
+LinkedIn,Social,profiling,no_match,0,0,0,0,0,0,0,
+LinkedIn,Social,biometrics,no_match,0,0,0,0,0,0,0,
+LinkedIn,Social,location,statement_cue,1,1,0,0,0,0,0,10b2d9e0b3d01da6eebb
+LinkedIn,Social,retention,no_match,0,0,0,0,0,0,0,
+LinkedIn,Social,deletion,statement_cue,3,2,0,0,0,0,1,18d11d0a369da5b69ebb
+LinkedIn,Social,retention_exception,no_match,0,0,0,0,0,0,0,
+LinkedIn,Social,gpc,no_match,0,0,0,0,0,0,0,
+LinkedIn,Social,dnt,no_match,0,0,0,0,0,0,0,
+LinkedIn,Social,opt_out,control_cue,1,0,0,0,1,0,0,ba462b033a2fbc442d0d
+LinkedIn,Social,verification,no_match,0,0,0,0,0,0,0,
+LinkedIn,Social,transfer,statement_cue,2,2,0,0,0,0,0,ec708acce5307113894b
+LinkedIn,Social,transfer_safeguard,no_match,0,0,0,0,0,0,0,
+LinkedIn,Social,authority_access,no_match,0,0,0,0,0,0,0,
+LinkedIn,Social,business_transfer,no_match,0,0,0,0,0,0,0,
+LinkedIn,Social,deidentification,no_match,0,0,0,0,0,0,0,
+LinkedIn,Social,scope_exclusion,no_match,0,0,0,0,0,0,0,
+LiveRamp,Data Broker,model_training,no_match,0,0,0,0,0,0,0,
+LiveRamp,Data Broker,model_improvement,no_match,0,0,0,0,0,0,0,
+LiveRamp,Data Broker,sale,no_match,0,0,0,0,0,0,0,
+LiveRamp,Data Broker,sharing,no_match,0,0,0,0,0,0,0,
+LiveRamp,Data Broker,non_user,no_match,0,0,0,0,0,0,0,
+LiveRamp,Data Broker,control_limits,no_match,0,0,0,0,0,0,0,
+LiveRamp,Data Broker,minors,no_match,0,0,0,0,0,0,0,
+LiveRamp,Data Broker,external_sources,no_match,0,0,0,0,0,0,0,
+LiveRamp,Data Broker,targeted_ads,no_match,0,0,0,0,0,0,0,
+LiveRamp,Data Broker,profiling,no_match,0,0,0,0,0,0,0,
+LiveRamp,Data Broker,biometrics,no_match,0,0,0,0,0,0,0,
+LiveRamp,Data Broker,location,no_match,0,0,0,0,0,0,0,
+LiveRamp,Data Broker,retention,no_match,0,0,0,0,0,0,0,
+LiveRamp,Data Broker,deletion,conditional_cue,1,0,1,0,0,0,0,3b01e5c9eb43585136a8
+LiveRamp,Data Broker,retention_exception,conditional_cue,1,0,1,0,0,0,0,2acd5d8bfb7e4ea47307
+LiveRamp,Data Broker,gpc,no_match,0,0,0,0,0,0,0,
+LiveRamp,Data Broker,dnt,no_match,0,0,0,0,0,0,0,
+LiveRamp,Data Broker,opt_out,no_match,0,0,0,0,0,0,0,
+LiveRamp,Data Broker,verification,no_match,0,0,0,0,0,0,0,
+LiveRamp,Data Broker,transfer,no_match,0,0,0,0,0,0,0,
+LiveRamp,Data Broker,transfer_safeguard,no_match,0,0,0,0,0,0,0,
+LiveRamp,Data Broker,authority_access,no_match,0,0,0,0,0,0,0,
+LiveRamp,Data Broker,business_transfer,no_match,0,0,0,0,0,0,0,
+LiveRamp,Data Broker,deidentification,no_match,0,0,0,0,0,0,0,
+LiveRamp,Data Broker,scope_exclusion,no_match,0,0,0,0,0,0,0,
+Meta,Big Tech,model_training,no_match,0,0,0,0,0,0,0,
+Meta,Big Tech,model_improvement,no_match,0,0,0,0,0,0,0,
+Meta,Big Tech,sale,denial_cue,1,0,0,1,0,0,0,747f05217b960126d1c7
+Meta,Big Tech,sharing,statement_cue,5,3,1,0,0,0,1,6c23f2ece2cd74e06c57
+Meta,Big Tech,non_user,conditional_cue,1,0,1,0,0,0,0,747dba3ca172741fb1e4
+Meta,Big Tech,control_limits,no_match,0,0,0,0,0,0,0,
+Meta,Big Tech,minors,no_match,0,0,0,0,0,0,0,
+Meta,Big Tech,external_sources,statement_cue,2,1,0,0,0,0,1,6f8d59b65e17c015988c
+Meta,Big Tech,targeted_ads,no_match,0,0,0,0,0,0,0,
+Meta,Big Tech,profiling,review_only,1,0,0,0,0,0,1,d19088a96c0da509b81d
+Meta,Big Tech,biometrics,no_match,0,0,0,0,0,0,0,
+Meta,Big Tech,location,review_only,1,0,0,0,0,0,1,e82ab606284fb9ba9cf2
+Meta,Big Tech,retention,statement_cue,2,2,0,0,0,0,0,84463625a9069bde82e6
+Meta,Big Tech,deletion,statement_cue,3,1,1,0,0,0,1,3318f2734d1c07285026
+Meta,Big Tech,retention_exception,statement_cue,2,2,0,0,0,0,0,bc40db93936167d3e175
+Meta,Big Tech,gpc,no_match,0,0,0,0,0,0,0,
+Meta,Big Tech,dnt,no_match,0,0,0,0,0,0,0,
+Meta,Big Tech,opt_out,no_match,0,0,0,0,0,0,0,
+Meta,Big Tech,verification,no_match,0,0,0,0,0,0,0,
+Meta,Big Tech,transfer,statement_cue,3,1,0,0,0,0,2,4186c7378194fda265f4
+Meta,Big Tech,transfer_safeguard,no_match,0,0,0,0,0,0,0,
+Meta,Big Tech,authority_access,statement_cue,7,2,1,0,0,0,4,2ec05106e76d4f486981
+Meta,Big Tech,business_transfer,conditional_cue,1,0,1,0,0,0,0,f1eb579e91233a7002fa
+Meta,Big Tech,deidentification,statement_cue,4,2,0,0,0,0,2,ee6bfd5498242f9141d6
+Meta,Big Tech,scope_exclusion,no_match,0,0,0,0,0,0,0,
+Microsoft,Big Tech,model_training,no_match,0,0,0,0,0,0,0,
+Microsoft,Big Tech,model_improvement,no_match,0,0,0,0,0,0,0,
+Microsoft,Big Tech,sale,no_match,0,0,0,0,0,0,0,
+Microsoft,Big Tech,sharing,statement_cue,1,1,0,0,0,0,0,ae146da60eab183ac1aa
+Microsoft,Big Tech,non_user,no_match,0,0,0,0,0,0,0,
+Microsoft,Big Tech,control_limits,no_match,0,0,0,0,0,0,0,
+Microsoft,Big Tech,minors,conditional_cue,1,0,1,0,0,0,0,c3b4a4324b3dce960211
+Microsoft,Big Tech,external_sources,no_match,0,0,0,0,0,0,0,
+Microsoft,Big Tech,targeted_ads,compare_scope,5,0,3,1,0,0,1,934220de6844cd74cf8a
+Microsoft,Big Tech,profiling,no_match,0,0,0,0,0,0,0,
+Microsoft,Big Tech,biometrics,no_match,0,0,0,0,0,0,0,
+Microsoft,Big Tech,location,compare_scope,14,2,7,2,0,0,3,04e1815c0606c671c968
+Microsoft,Big Tech,retention,statement_cue,2,2,0,0,0,0,0,6ec9cf1345b6a72cab70
+Microsoft,Big Tech,deletion,conditional_cue,6,0,5,0,0,0,1,2e9d6a84456dec7d5fe5
+Microsoft,Big Tech,retention_exception,denial_cue,1,0,0,1,0,0,0,074a3e0e4efa0b67f834
+Microsoft,Big Tech,gpc,no_match,0,0,0,0,0,0,0,
+Microsoft,Big Tech,dnt,no_match,0,0,0,0,0,0,0,
+Microsoft,Big Tech,opt_out,no_match,0,0,0,0,0,0,0,
+Microsoft,Big Tech,verification,no_match,0,0,0,0,0,0,0,
+Microsoft,Big Tech,transfer,conditional_cue,1,0,1,0,0,0,0,691804ed6fc2b7131cc5
+Microsoft,Big Tech,transfer_safeguard,no_match,0,0,0,0,0,0,0,
+Microsoft,Big Tech,authority_access,no_match,0,0,0,0,0,0,0,
+Microsoft,Big Tech,business_transfer,no_match,0,0,0,0,0,0,0,
+Microsoft,Big Tech,deidentification,compare_scope,3,1,1,1,0,0,0,cbfc07af75e1d7b9b881
+Microsoft,Big Tech,scope_exclusion,limitation_cue,1,0,0,0,0,1,0,e1e4604b6ff98feed679
+Mistral,AI,model_training,compare_scope,3,0,2,1,0,0,0,bbdd778b1887cef478da
+Mistral,AI,model_improvement,no_match,0,0,0,0,0,0,0,
+Mistral,AI,sale,review_only,1,0,0,0,0,0,1,f67a912039d3ade4a6bd
+Mistral,AI,sharing,no_match,0,0,0,0,0,0,0,
+Mistral,AI,non_user,no_match,0,0,0,0,0,0,0,
+Mistral,AI,control_limits,limitation_cue,1,0,0,0,0,1,0,5f4d0fd59842f83f0394
+Mistral,AI,minors,no_match,0,0,0,0,0,0,0,
+Mistral,AI,external_sources,no_match,0,0,0,0,0,0,0,
+Mistral,AI,targeted_ads,no_match,0,0,0,0,0,0,0,
+Mistral,AI,profiling,no_match,0,0,0,0,0,0,0,
+Mistral,AI,biometrics,no_match,0,0,0,0,0,0,0,
+Mistral,AI,location,no_match,0,0,0,0,0,0,0,
+Mistral,AI,retention,conditional_cue,1,0,1,0,0,0,0,edc394f2d577b99b6d3f
+Mistral,AI,deletion,statement_cue,1,1,0,0,0,0,0,19cb022319b1dfd47f74
+Mistral,AI,retention_exception,no_match,0,0,0,0,0,0,0,
+Mistral,AI,gpc,no_match,0,0,0,0,0,0,0,
+Mistral,AI,dnt,no_match,0,0,0,0,0,0,0,
+Mistral,AI,opt_out,control_cue,1,0,0,0,1,0,0,6d61c620902573d77a77
+Mistral,AI,verification,no_match,0,0,0,0,0,0,0,
+Mistral,AI,transfer,review_only,5,0,0,0,0,0,5,6d483098a5e6136be791
+Mistral,AI,transfer_safeguard,denial_cue,2,0,0,1,0,0,1,f8467013fa4d434174dd
+Mistral,AI,authority_access,no_match,0,0,0,0,0,0,0,
+Mistral,AI,business_transfer,no_match,0,0,0,0,0,0,0,
+Mistral,AI,deidentification,review_only,1,0,0,0,0,0,1,6ef003a3c484223d9cf0
+Mistral,AI,scope_exclusion,no_match,0,0,0,0,0,0,0,
+Mozilla,Privacy-First,model_training,no_match,0,0,0,0,0,0,0,
+Mozilla,Privacy-First,model_improvement,no_match,0,0,0,0,0,0,0,
+Mozilla,Privacy-First,sale,no_match,0,0,0,0,0,0,0,
+Mozilla,Privacy-First,sharing,no_match,0,0,0,0,0,0,0,
+Mozilla,Privacy-First,non_user,no_match,0,0,0,0,0,0,0,
+Mozilla,Privacy-First,control_limits,no_match,0,0,0,0,0,0,0,
+Mozilla,Privacy-First,minors,no_match,0,0,0,0,0,0,0,
+Mozilla,Privacy-First,external_sources,no_match,0,0,0,0,0,0,0,
+Mozilla,Privacy-First,targeted_ads,no_match,0,0,0,0,0,0,0,
+Mozilla,Privacy-First,profiling,no_match,0,0,0,0,0,0,0,
+Mozilla,Privacy-First,biometrics,no_match,0,0,0,0,0,0,0,
+Mozilla,Privacy-First,location,no_match,0,0,0,0,0,0,0,
+Mozilla,Privacy-First,retention,no_match,0,0,0,0,0,0,0,
+Mozilla,Privacy-First,deletion,statement_cue,2,1,1,0,0,0,0,d1d6fd727b031a61cf11
+Mozilla,Privacy-First,retention_exception,no_match,0,0,0,0,0,0,0,
+Mozilla,Privacy-First,gpc,no_match,0,0,0,0,0,0,0,
+Mozilla,Privacy-First,dnt,no_match,0,0,0,0,0,0,0,
+Mozilla,Privacy-First,opt_out,no_match,0,0,0,0,0,0,0,
+Mozilla,Privacy-First,verification,no_match,0,0,0,0,0,0,0,
+Mozilla,Privacy-First,transfer,no_match,0,0,0,0,0,0,0,
+Mozilla,Privacy-First,transfer_safeguard,no_match,0,0,0,0,0,0,0,
+Mozilla,Privacy-First,authority_access,no_match,0,0,0,0,0,0,0,
+Mozilla,Privacy-First,business_transfer,no_match,0,0,0,0,0,0,0,
+Mozilla,Privacy-First,deidentification,statement_cue,1,1,0,0,0,0,0,1db98686a67f2b8039cf
+Mozilla,Privacy-First,scope_exclusion,no_match,0,0,0,0,0,0,0,
+OpenAI,AI,model_training,conditional_cue,4,0,1,0,2,0,1,f5d3ae75a371eaca3973
+OpenAI,AI,model_improvement,compare_scope,7,1,2,1,1,0,2,4013dc98b01b5a8c2aab
+OpenAI,AI,sale,denial_cue,1,0,0,1,0,0,0,b32f98d44671439232c5
+OpenAI,AI,sharing,statement_cue,6,4,1,0,0,0,1,f0afc40cf519d6bfe1e8
+OpenAI,AI,non_user,conditional_cue,1,0,1,0,0,0,0,3ba45aed110514c825ca
+OpenAI,AI,control_limits,no_match,0,0,0,0,0,0,0,
+OpenAI,AI,minors,compare_scope,5,0,1,3,0,0,1,51cf42949596613fdf7d
+OpenAI,AI,external_sources,statement_cue,3,1,1,0,0,0,1,d612e1159d1f23ba06cd
+OpenAI,AI,targeted_ads,review_only,1,0,0,0,0,0,1,3067d88685ac9c85f28c
+OpenAI,AI,profiling,no_match,0,0,0,0,0,0,0,
+OpenAI,AI,biometrics,no_match,0,0,0,0,0,0,0,
+OpenAI,AI,location,statement_cue,2,1,0,0,0,0,1,3b8266a129bbf95e65d1
+OpenAI,AI,retention,statement_cue,3,2,1,0,0,0,0,e40bbfda2f0977a40d59
+OpenAI,AI,deletion,statement_cue,11,1,6,0,2,0,2,4d7f268e80bb1ab1ca67
+OpenAI,AI,retention_exception,statement_cue,6,1,5,0,0,0,0,01e0041e0a6b1d4f181a
+OpenAI,AI,gpc,control_cue,1,0,0,0,1,0,0,f8adadd29ea2d4e1e112
+OpenAI,AI,dnt,no_match,0,0,0,0,0,0,0,
+OpenAI,AI,opt_out,control_cue,7,0,0,0,7,0,0,103cf95132466d6b43e5
+OpenAI,AI,verification,denial_cue,7,0,0,1,6,0,0,9f9e1a89528d8a22db30
+OpenAI,AI,transfer,no_match,0,0,0,0,0,0,0,
+OpenAI,AI,transfer_safeguard,no_match,0,0,0,0,0,0,0,
+OpenAI,AI,authority_access,conditional_cue,1,0,1,0,0,0,0,a70aff584884c4479ab6
+OpenAI,AI,business_transfer,conditional_cue,1,0,1,0,0,0,0,19d069a81c7702320d55
+OpenAI,AI,deidentification,statement_cue,4,2,2,0,0,0,0,53f772cca84dcb721655
+OpenAI,AI,scope_exclusion,limitation_cue,2,0,0,0,0,2,0,e3ed32e223cc191809f6
+Oracle,Big Tech,model_training,no_match,0,0,0,0,0,0,0,
+Oracle,Big Tech,model_improvement,no_match,0,0,0,0,0,0,0,
+Oracle,Big Tech,sale,denial_cue,5,0,0,1,2,0,2,eb8dd8497fb0cdf49118
+Oracle,Big Tech,sharing,conditional_cue,2,0,2,0,0,0,0,ce424298180190913c7d
+Oracle,Big Tech,non_user,no_match,0,0,0,0,0,0,0,
+Oracle,Big Tech,control_limits,no_match,0,0,0,0,0,0,0,
+Oracle,Big Tech,minors,denial_cue,1,0,0,1,0,0,0,dda6b8b95e06401d95c4
+Oracle,Big Tech,external_sources,no_match,0,0,0,0,0,0,0,
+Oracle,Big Tech,targeted_ads,no_match,0,0,0,0,0,0,0,
+Oracle,Big Tech,profiling,no_match,0,0,0,0,0,0,0,
+Oracle,Big Tech,biometrics,no_match,0,0,0,0,0,0,0,
+Oracle,Big Tech,location,no_match,0,0,0,0,0,0,0,
+Oracle,Big Tech,retention,statement_cue,2,1,0,0,0,0,1,7c5e5bd9950fd38e73b6
+Oracle,Big Tech,deletion,statement_cue,3,1,0,0,1,0,1,94459860af6f8ed87014
+Oracle,Big Tech,retention_exception,control_cue,1,0,0,0,1,0,0,b373d0ba2246ee6c2d94
+Oracle,Big Tech,gpc,no_match,0,0,0,0,0,0,0,
+Oracle,Big Tech,dnt,no_match,0,0,0,0,0,0,0,
+Oracle,Big Tech,opt_out,denial_cue,4,0,0,1,3,0,0,50257f0832af99502458
+Oracle,Big Tech,verification,control_cue,2,0,0,0,1,0,1,b41e55c9fdb5920e73d6
+Oracle,Big Tech,transfer,review_only,1,0,0,0,0,0,1,0f2d6b54467d196b448c
+Oracle,Big Tech,transfer_safeguard,no_match,0,0,0,0,0,0,0,
+Oracle,Big Tech,authority_access,statement_cue,1,1,0,0,0,0,0,619df87166584b802887
+Oracle,Big Tech,business_transfer,review_only,1,0,0,0,0,0,1,b446c1473d093dabf300
+Oracle,Big Tech,deidentification,no_match,0,0,0,0,0,0,0,
+Oracle,Big Tech,scope_exclusion,no_match,0,0,0,0,0,0,0,
+Palantir,AI,model_training,no_match,0,0,0,0,0,0,0,
+Palantir,AI,model_improvement,no_match,0,0,0,0,0,0,0,
+Palantir,AI,sale,denial_cue,4,0,0,2,0,0,2,c68a88abb26c5bd97c66
+Palantir,AI,sharing,no_match,0,0,0,0,0,0,0,
+Palantir,AI,non_user,no_match,0,0,0,0,0,0,0,
+Palantir,AI,control_limits,no_match,0,0,0,0,0,0,0,
+Palantir,AI,minors,denial_cue,1,0,0,1,0,0,0,fdf098a259de96c84f27
+Palantir,AI,external_sources,no_match,0,0,0,0,0,0,0,
+Palantir,AI,targeted_ads,control_cue,10,0,0,0,1,0,9,ed29a69e063a0dc33d7f
+Palantir,AI,profiling,no_match,0,0,0,0,0,0,0,
+Palantir,AI,biometrics,no_match,0,0,0,0,0,0,0,
+Palantir,AI,location,no_match,0,0,0,0,0,0,0,
+Palantir,AI,retention,statement_cue,1,1,0,0,0,0,0,3b3c201d62997a56b1e7
+Palantir,AI,deletion,control_cue,2,0,0,0,2,0,0,885a7c1b2ae242fbc721
+Palantir,AI,retention_exception,no_match,0,0,0,0,0,0,0,
+Palantir,AI,gpc,no_match,0,0,0,0,0,0,0,
+Palantir,AI,dnt,no_match,0,0,0,0,0,0,0,
+Palantir,AI,opt_out,control_cue,6,0,0,0,5,0,1,99a6394000f82f4fd011
+Palantir,AI,verification,control_cue,6,0,0,0,6,0,0,1412dda9a5b64a6cc7ac
+Palantir,AI,transfer,no_match,0,0,0,0,0,0,0,
+Palantir,AI,transfer_safeguard,no_match,0,0,0,0,0,0,0,
+Palantir,AI,authority_access,no_match,0,0,0,0,0,0,0,
+Palantir,AI,business_transfer,no_match,0,0,0,0,0,0,0,
+Palantir,AI,deidentification,compare_scope,3,1,1,1,0,0,0,f53e286117673a622810
+Palantir,AI,scope_exclusion,limitation_cue,1,0,0,0,0,1,0,0b5181c6ad27011a5d57
+Perplexity,AI,model_training,denial_cue,1,0,0,1,0,0,0,527e144de66e93d1c489
+Perplexity,AI,model_improvement,compare_scope,3,0,1,1,1,0,0,6efe36fcc11c6dd798b1
+Perplexity,AI,sale,denial_cue,3,0,0,2,0,0,1,1abefa931ae46448f1ca
+Perplexity,AI,sharing,statement_cue,7,1,6,0,0,0,0,4e8af44852ddfd8812c6
+Perplexity,AI,non_user,no_match,0,0,0,0,0,0,0,
+Perplexity,AI,control_limits,limitation_cue,2,0,0,0,0,2,0,d08f6049b775ef4b9d7f
+Perplexity,AI,minors,compare_scope,6,0,3,1,0,0,2,c19928f16d8d7093a2dc
+Perplexity,AI,external_sources,statement_cue,2,1,1,0,0,0,0,a80f750a2884ba1523c0
+Perplexity,AI,targeted_ads,compare_scope,6,0,3,1,2,0,0,ce4c998e9f7cdc2882f4
+Perplexity,AI,profiling,review_only,1,0,0,0,0,0,1,e0549e9aad8f58c8646f
+Perplexity,AI,biometrics,conditional_cue,1,0,1,0,0,0,0,f357561f810433670d52
+Perplexity,AI,location,conditional_cue,5,0,3,0,0,0,2,5d8c7ee9ad2f84ebaf3d
+Perplexity,AI,retention,statement_cue,1,1,0,0,0,0,0,fd0ed084d1f5ca5f7d51
+Perplexity,AI,deletion,conditional_cue,4,0,2,0,2,0,0,90db3553fb0039f384c6
+Perplexity,AI,retention_exception,statement_cue,1,1,0,0,0,0,0,057da94e11cfbe38eb5a
+Perplexity,AI,gpc,statement_cue,3,1,2,0,0,0,0,413a907e310ec5e2c80d
+Perplexity,AI,dnt,denial_cue,3,0,0,1,0,0,2,6b25f87a1418e47afbbd
+Perplexity,AI,opt_out,denial_cue,7,0,0,1,6,0,0,478d23b669f331a61720
+Perplexity,AI,verification,control_cue,4,0,0,0,4,0,0,42e314448ab860910cbf
+Perplexity,AI,transfer,statement_cue,3,1,2,0,0,0,0,4d63c0ad0f0f92a407a0
+Perplexity,AI,transfer_safeguard,statement_cue,3,1,1,0,0,0,1,f0178a6c10a6bc496ba0
+Perplexity,AI,authority_access,conditional_cue,1,0,1,0,0,0,0,3082bf9fd011fe4062c0
+Perplexity,AI,business_transfer,statement_cue,1,1,0,0,0,0,0,d7e043c5a712c2d2aeb8
+Perplexity,AI,deidentification,statement_cue,4,2,2,0,0,0,0,d88b66d5f7c19e3d2f0e
+Perplexity,AI,scope_exclusion,limitation_cue,1,0,0,0,0,1,0,6cb0e78f88b86ed74980
+Pinterest,Social,model_training,statement_cue,1,1,0,0,0,0,0,f1bea562e548e99601bc
+Pinterest,Social,model_improvement,no_match,0,0,0,0,0,0,0,
+Pinterest,Social,sale,no_match,0,0,0,0,0,0,0,
+Pinterest,Social,sharing,no_match,0,0,0,0,0,0,0,
+Pinterest,Social,non_user,no_match,0,0,0,0,0,0,0,
+Pinterest,Social,control_limits,no_match,0,0,0,0,0,0,0,
+Pinterest,Social,minors,conditional_cue,2,0,1,0,0,0,1,c007fd71e1fb7cd969be
+Pinterest,Social,external_sources,no_match,0,0,0,0,0,0,0,
+Pinterest,Social,targeted_ads,no_match,0,0,0,0,0,0,0,
+Pinterest,Social,profiling,no_match,0,0,0,0,0,0,0,
+Pinterest,Social,biometrics,conditional_cue,1,0,1,0,0,0,0,81eeb480eee328ab29cd
+Pinterest,Social,location,denial_cue,5,0,0,5,0,0,0,50dfe47e9042af399804
+Pinterest,Social,retention,no_match,0,0,0,0,0,0,0,
+Pinterest,Social,deletion,no_match,0,0,0,0,0,0,0,
+Pinterest,Social,retention_exception,no_match,0,0,0,0,0,0,0,
+Pinterest,Social,gpc,no_match,0,0,0,0,0,0,0,
+Pinterest,Social,dnt,no_match,0,0,0,0,0,0,0,
+Pinterest,Social,opt_out,no_match,0,0,0,0,0,0,0,
+Pinterest,Social,verification,no_match,0,0,0,0,0,0,0,
+Pinterest,Social,transfer,no_match,0,0,0,0,0,0,0,
+Pinterest,Social,transfer_safeguard,no_match,0,0,0,0,0,0,0,
+Pinterest,Social,authority_access,conditional_cue,2,0,1,0,0,0,1,4e15c969c03be84fd04e
+Pinterest,Social,business_transfer,no_match,0,0,0,0,0,0,0,
+Pinterest,Social,deidentification,statement_cue,2,1,1,0,0,0,0,f73b9852d2a17436e879
+Pinterest,Social,scope_exclusion,no_match,0,0,0,0,0,0,0,
+Reddit,Social,model_training,no_match,0,0,0,0,0,0,0,
+Reddit,Social,model_improvement,no_match,0,0,0,0,0,0,0,
+Reddit,Social,sale,denial_cue,2,0,0,1,0,0,1,4e93b45f56d51e6db3d9
+Reddit,Social,sharing,no_match,0,0,0,0,0,0,0,
+Reddit,Social,non_user,no_match,0,0,0,0,0,0,0,
+Reddit,Social,control_limits,no_match,0,0,0,0,0,0,0,
+Reddit,Social,minors,review_only,1,0,0,0,0,0,1,933cea9b02af1d48a56a
+Reddit,Social,external_sources,no_match,0,0,0,0,0,0,0,
+Reddit,Social,targeted_ads,no_match,0,0,0,0,0,0,0,
+Reddit,Social,profiling,compare_scope,2,1,0,1,0,0,0,f05bc3686619e525c18c
+Reddit,Social,biometrics,no_match,0,0,0,0,0,0,0,
+Reddit,Social,location,review_only,1,0,0,0,0,0,1,f38e1259ac6c24f79fe6
+Reddit,Social,retention,no_match,0,0,0,0,0,0,0,
+Reddit,Social,deletion,conditional_cue,2,0,1,0,1,0,0,777eca4894d382172d1c
+Reddit,Social,retention_exception,no_match,0,0,0,0,0,0,0,
+Reddit,Social,gpc,no_match,0,0,0,0,0,0,0,
+Reddit,Social,dnt,no_match,0,0,0,0,0,0,0,
+Reddit,Social,opt_out,control_cue,1,0,0,0,1,0,0,ff94669dc70855c9672e
+Reddit,Social,verification,control_cue,4,0,0,0,4,0,0,12be32d00163d975a3a6
+Reddit,Social,transfer,no_match,0,0,0,0,0,0,0,
+Reddit,Social,transfer_safeguard,no_match,0,0,0,0,0,0,0,
+Reddit,Social,authority_access,no_match,0,0,0,0,0,0,0,
+Reddit,Social,business_transfer,no_match,0,0,0,0,0,0,0,
+Reddit,Social,deidentification,no_match,0,0,0,0,0,0,0,
+Reddit,Social,scope_exclusion,no_match,0,0,0,0,0,0,0,
+Salesforce,Big Tech,model_training,no_match,0,0,0,0,0,0,0,
+Salesforce,Big Tech,model_improvement,no_match,0,0,0,0,0,0,0,
+Salesforce,Big Tech,sale,no_match,0,0,0,0,0,0,0,
+Salesforce,Big Tech,sharing,no_match,0,0,0,0,0,0,0,
+Salesforce,Big Tech,non_user,no_match,0,0,0,0,0,0,0,
+Salesforce,Big Tech,control_limits,no_match,0,0,0,0,0,0,0,
+Salesforce,Big Tech,minors,no_match,0,0,0,0,0,0,0,
+Salesforce,Big Tech,external_sources,no_match,0,0,0,0,0,0,0,
+Salesforce,Big Tech,targeted_ads,review_only,1,0,0,0,0,0,1,6c8896e4dce154c09cac
+Salesforce,Big Tech,profiling,no_match,0,0,0,0,0,0,0,
+Salesforce,Big Tech,biometrics,review_only,1,0,0,0,0,0,1,4acbe1ccd9fb72d11270
+Salesforce,Big Tech,location,no_match,0,0,0,0,0,0,0,
+Salesforce,Big Tech,retention,no_match,0,0,0,0,0,0,0,
+Salesforce,Big Tech,deletion,no_match,0,0,0,0,0,0,0,
+Salesforce,Big Tech,retention_exception,no_match,0,0,0,0,0,0,0,
+Salesforce,Big Tech,gpc,no_match,0,0,0,0,0,0,0,
+Salesforce,Big Tech,dnt,no_match,0,0,0,0,0,0,0,
+Salesforce,Big Tech,opt_out,no_match,0,0,0,0,0,0,0,
+Salesforce,Big Tech,verification,no_match,0,0,0,0,0,0,0,
+Salesforce,Big Tech,transfer,no_match,0,0,0,0,0,0,0,
+Salesforce,Big Tech,transfer_safeguard,no_match,0,0,0,0,0,0,0,
+Salesforce,Big Tech,authority_access,no_match,0,0,0,0,0,0,0,
+Salesforce,Big Tech,business_transfer,no_match,0,0,0,0,0,0,0,
+Salesforce,Big Tech,deidentification,no_match,0,0,0,0,0,0,0,
+Salesforce,Big Tech,scope_exclusion,no_match,0,0,0,0,0,0,0,
+Snapchat,Social,model_training,no_match,0,0,0,0,0,0,0,
+Snapchat,Social,model_improvement,compare_scope,3,1,0,1,0,0,1,f7b91bbc7cad86449149
+Snapchat,Social,sale,no_match,0,0,0,0,0,0,0,
+Snapchat,Social,sharing,conditional_cue,1,0,1,0,0,0,0,33a555732925319d7a54
+Snapchat,Social,non_user,no_match,0,0,0,0,0,0,0,
+Snapchat,Social,control_limits,no_match,0,0,0,0,0,0,0,
+Snapchat,Social,minors,no_match,0,0,0,0,0,0,0,
+Snapchat,Social,external_sources,no_match,0,0,0,0,0,0,0,
+Snapchat,Social,targeted_ads,no_match,0,0,0,0,0,0,0,
+Snapchat,Social,profiling,conditional_cue,1,0,1,0,0,0,0,dc7710a029473e41cc42
+Snapchat,Social,biometrics,no_match,0,0,0,0,0,0,0,
+Snapchat,Social,location,no_match,0,0,0,0,0,0,0,
+Snapchat,Social,retention,no_match,0,0,0,0,0,0,0,
+Snapchat,Social,deletion,no_match,0,0,0,0,0,0,0,
+Snapchat,Social,retention_exception,no_match,0,0,0,0,0,0,0,
+Snapchat,Social,gpc,no_match,0,0,0,0,0,0,0,
+Snapchat,Social,dnt,no_match,0,0,0,0,0,0,0,
+Snapchat,Social,opt_out,no_match,0,0,0,0,0,0,0,
+Snapchat,Social,verification,no_match,0,0,0,0,0,0,0,
+Snapchat,Social,transfer,no_match,0,0,0,0,0,0,0,
+Snapchat,Social,transfer_safeguard,no_match,0,0,0,0,0,0,0,
+Snapchat,Social,authority_access,conditional_cue,2,0,1,0,0,0,1,8f33df7f7e0a2eef925a
+Snapchat,Social,business_transfer,no_match,0,0,0,0,0,0,0,
+Snapchat,Social,deidentification,statement_cue,1,1,0,0,0,0,0,ed5c9b8e12d9f2ffea20
+Snapchat,Social,scope_exclusion,no_match,0,0,0,0,0,0,0,
+The Trade Desk,Data Broker,model_training,no_match,0,0,0,0,0,0,0,
+The Trade Desk,Data Broker,model_improvement,no_match,0,0,0,0,0,0,0,
+The Trade Desk,Data Broker,sale,denial_cue,1,0,0,1,0,0,0,92100af6cf6d53e69b27
+The Trade Desk,Data Broker,sharing,statement_cue,3,1,1,0,0,0,1,fbbc4d78dfa59e4c2461
+The Trade Desk,Data Broker,non_user,no_match,0,0,0,0,0,0,0,
+The Trade Desk,Data Broker,control_limits,no_match,0,0,0,0,0,0,0,
+The Trade Desk,Data Broker,minors,no_match,0,0,0,0,0,0,0,
+The Trade Desk,Data Broker,external_sources,review_only,2,0,0,0,0,0,2,2299b8ea120f6bb02a20
+The Trade Desk,Data Broker,targeted_ads,statement_cue,9,3,2,0,2,0,2,1393c0b1e79a8af9fdf1
+The Trade Desk,Data Broker,profiling,conditional_cue,2,0,2,0,0,0,0,7a11dda55a3dafc4bf69
+The Trade Desk,Data Broker,biometrics,no_match,0,0,0,0,0,0,0,
+The Trade Desk,Data Broker,location,conditional_cue,5,0,2,0,0,0,3,6f4d4b33d4d92ac1da8a
+The Trade Desk,Data Broker,retention,statement_cue,4,3,0,0,0,0,1,789df750ad4bc84822ca
+The Trade Desk,Data Broker,deletion,conditional_cue,3,0,1,0,1,0,1,21f8a8a0acd7c61a5831
+The Trade Desk,Data Broker,retention_exception,conditional_cue,1,0,1,0,0,0,0,999a483681a2d765ef2b
+The Trade Desk,Data Broker,gpc,conditional_cue,1,0,1,0,0,0,0,cecd57496dc85735f64a
+The Trade Desk,Data Broker,dnt,no_match,0,0,0,0,0,0,0,
+The Trade Desk,Data Broker,opt_out,control_cue,6,0,0,0,5,0,1,25511f951529cb03acc7
+The Trade Desk,Data Broker,verification,control_cue,3,0,0,0,3,0,0,8e63085531beb8804390
+The Trade Desk,Data Broker,transfer,statement_cue,3,2,1,0,0,0,0,a07b66cd4d92980b2f35
+The Trade Desk,Data Broker,transfer_safeguard,conditional_cue,2,0,1,0,0,0,1,8ff2d52d4a1a9efd56fb
+The Trade Desk,Data Broker,authority_access,conditional_cue,3,0,3,0,0,0,0,6ba887da65e602ad5a4d
+The Trade Desk,Data Broker,business_transfer,conditional_cue,2,0,2,0,0,0,0,7704d916b6b1233b2d88
+The Trade Desk,Data Broker,deidentification,statement_cue,14,5,6,0,0,0,3,35cddbc096d1e832fc35
+The Trade Desk,Data Broker,scope_exclusion,limitation_cue,1,0,0,0,0,1,0,e49366ff9b140f7da3d1
+TikTok,Social,model_training,statement_cue,1,1,0,0,0,0,0,565f7b63a38dba435249
+TikTok,Social,model_improvement,statement_cue,1,1,0,0,0,0,0,7ea68f2ca3ff9f78bdf3
+TikTok,Social,sale,denial_cue,1,0,0,1,0,0,0,9eeddb651e7c4681e4ab
+TikTok,Social,sharing,compare_scope,4,1,2,1,0,0,0,3b7454a09e6445bb35e9
+TikTok,Social,non_user,conditional_cue,2,0,2,0,0,0,0,b02f8a182963f68493a4
+TikTok,Social,control_limits,no_match,0,0,0,0,0,0,0,
+TikTok,Social,minors,conditional_cue,3,0,2,0,0,0,1,680fedcd3e4add98ed89
+TikTok,Social,external_sources,statement_cue,3,2,1,0,0,0,0,9ace7bbb102e6c059677
+TikTok,Social,targeted_ads,conditional_cue,1,0,1,0,0,0,0,5a0ecf2f5b5b3323cf28
+TikTok,Social,profiling,statement_cue,1,1,0,0,0,0,0,2555205164ef7dcca242
+TikTok,Social,biometrics,conditional_cue,1,0,1,0,0,0,0,111aa8c8ec15b4946422
+TikTok,Social,location,conditional_cue,5,0,3,0,0,0,2,27f8994af4a53382e716
+TikTok,Social,retention,statement_cue,2,1,1,0,0,0,0,e5968b288654a5c34db3
+TikTok,Social,deletion,conditional_cue,3,0,2,0,1,0,0,7e50d725afbda39f22bf
+TikTok,Social,retention_exception,statement_cue,2,1,0,0,1,0,0,49889eeca6f7b491feb2
+TikTok,Social,gpc,no_match,0,0,0,0,0,0,0,
+TikTok,Social,dnt,review_only,1,0,0,0,0,0,1,1662293e39f7250238c4
+TikTok,Social,opt_out,control_cue,2,0,0,0,2,0,0,073d89052f772bcda412
+TikTok,Social,verification,control_cue,5,0,0,0,5,0,0,2ecbde96845b83d5b0fa
+TikTok,Social,transfer,no_match,0,0,0,0,0,0,0,
+TikTok,Social,transfer_safeguard,no_match,0,0,0,0,0,0,0,
+TikTok,Social,authority_access,conditional_cue,1,0,1,0,0,0,0,827df259ccaa93e24291
+TikTok,Social,business_transfer,conditional_cue,1,0,1,0,0,0,0,1ca478e34962d143da3d
+TikTok,Social,deidentification,statement_cue,1,1,0,0,0,0,0,332a6e6aff39efce6a52
+TikTok,Social,scope_exclusion,no_match,0,0,0,0,0,0,0,
+TransUnion,Data Broker,model_training,no_match,0,0,0,0,0,0,0,
+TransUnion,Data Broker,model_improvement,no_match,0,0,0,0,0,0,0,
+TransUnion,Data Broker,sale,compare_scope,5,0,3,1,0,0,1,e55d38ec484baff948f0
+TransUnion,Data Broker,sharing,control_cue,1,0,0,0,1,0,0,90097e3dfb317bc58556
+TransUnion,Data Broker,non_user,no_match,0,0,0,0,0,0,0,
+TransUnion,Data Broker,control_limits,no_match,0,0,0,0,0,0,0,
+TransUnion,Data Broker,minors,denial_cue,2,0,0,1,1,0,0,cc4590d19c7f2b725f52
+TransUnion,Data Broker,external_sources,no_match,0,0,0,0,0,0,0,
+TransUnion,Data Broker,targeted_ads,conditional_cue,7,0,2,0,2,0,3,7ac16912912dd1e3b2dd
+TransUnion,Data Broker,profiling,conditional_cue,6,0,1,0,2,0,3,7eaa55c49821723badd4
+TransUnion,Data Broker,biometrics,conditional_cue,4,0,1,0,0,0,3,f64b0a2e86e9bcccc8df
+TransUnion,Data Broker,location,conditional_cue,4,0,1,0,0,0,3,1161e0bc18c159771637
+TransUnion,Data Broker,retention,statement_cue,2,2,0,0,0,0,0,9aea7b16439e3d04a61b
+TransUnion,Data Broker,deletion,statement_cue,6,1,2,0,1,0,2,8e46581ccb7f49e20ab6
+TransUnion,Data Broker,retention_exception,control_cue,1,0,0,0,1,0,0,c4640dd57d3dcd3e6393
+TransUnion,Data Broker,gpc,no_match,0,0,0,0,0,0,0,
+TransUnion,Data Broker,dnt,no_match,0,0,0,0,0,0,0,
+TransUnion,Data Broker,opt_out,control_cue,12,0,0,0,11,0,1,c4401c5adefcafba2cdf
+TransUnion,Data Broker,verification,control_cue,13,0,0,0,8,0,5,d127ce30fa5375bb5962
+TransUnion,Data Broker,transfer,no_match,0,0,0,0,0,0,0,
+TransUnion,Data Broker,transfer_safeguard,no_match,0,0,0,0,0,0,0,
+TransUnion,Data Broker,authority_access,review_only,1,0,0,0,0,0,1,3fcab842955df25e6a6b
+TransUnion,Data Broker,business_transfer,conditional_cue,2,0,2,0,0,0,0,b8eddf2bdb64a9fa67af
+TransUnion,Data Broker,deidentification,no_match,0,0,0,0,0,0,0,
+TransUnion,Data Broker,scope_exclusion,limitation_cue,3,0,0,0,0,3,0,4501af8f831eae5c8775
+Twitter/X,Social,model_training,no_match,0,0,0,0,0,0,0,
+Twitter/X,Social,model_improvement,no_match,0,0,0,0,0,0,0,
+Twitter/X,Social,sale,no_match,0,0,0,0,0,0,0,
+Twitter/X,Social,sharing,no_match,0,0,0,0,0,0,0,
+Twitter/X,Social,non_user,no_match,0,0,0,0,0,0,0,
+Twitter/X,Social,control_limits,no_match,0,0,0,0,0,0,0,
+Twitter/X,Social,minors,no_match,0,0,0,0,0,0,0,
+Twitter/X,Social,external_sources,no_match,0,0,0,0,0,0,0,
+Twitter/X,Social,targeted_ads,no_match,0,0,0,0,0,0,0,
+Twitter/X,Social,profiling,compare_scope,2,0,1,1,0,0,0,5bab973e0c0b35a7ff28
+Twitter/X,Social,biometrics,no_match,0,0,0,0,0,0,0,
+Twitter/X,Social,location,conditional_cue,2,0,1,0,0,0,1,bd3f41af3fbe8b3ed5fb
+Twitter/X,Social,retention,no_match,0,0,0,0,0,0,0,
+Twitter/X,Social,deletion,no_match,0,0,0,0,0,0,0,
+Twitter/X,Social,retention_exception,no_match,0,0,0,0,0,0,0,
+Twitter/X,Social,gpc,no_match,0,0,0,0,0,0,0,
+Twitter/X,Social,dnt,no_match,0,0,0,0,0,0,0,
+Twitter/X,Social,opt_out,no_match,0,0,0,0,0,0,0,
+Twitter/X,Social,verification,no_match,0,0,0,0,0,0,0,
+Twitter/X,Social,transfer,no_match,0,0,0,0,0,0,0,
+Twitter/X,Social,transfer_safeguard,no_match,0,0,0,0,0,0,0,
+Twitter/X,Social,authority_access,no_match,0,0,0,0,0,0,0,
+Twitter/X,Social,business_transfer,no_match,0,0,0,0,0,0,0,
+Twitter/X,Social,deidentification,no_match,0,0,0,0,0,0,0,
+Twitter/X,Social,scope_exclusion,no_match,0,0,0,0,0,0,0,
+Uber,Platform,model_training,no_match,0,0,0,0,0,0,0,
+Uber,Platform,model_improvement,no_match,0,0,0,0,0,0,0,
+Uber,Platform,sale,no_match,0,0,0,0,0,0,0,
+Uber,Platform,sharing,conditional_cue,1,0,1,0,0,0,0,0ae7a1003cb88d16613b
+Uber,Platform,non_user,no_match,0,0,0,0,0,0,0,
+Uber,Platform,control_limits,no_match,0,0,0,0,0,0,0,
+Uber,Platform,minors,no_match,0,0,0,0,0,0,0,
+Uber,Platform,external_sources,no_match,0,0,0,0,0,0,0,
+Uber,Platform,targeted_ads,no_match,0,0,0,0,0,0,0,
+Uber,Platform,profiling,no_match,0,0,0,0,0,0,0,
+Uber,Platform,biometrics,no_match,0,0,0,0,0,0,0,
+Uber,Platform,location,no_match,0,0,0,0,0,0,0,
+Uber,Platform,retention,no_match,0,0,0,0,0,0,0,
+Uber,Platform,deletion,no_match,0,0,0,0,0,0,0,
+Uber,Platform,retention_exception,no_match,0,0,0,0,0,0,0,
+Uber,Platform,gpc,no_match,0,0,0,0,0,0,0,
+Uber,Platform,dnt,no_match,0,0,0,0,0,0,0,
+Uber,Platform,opt_out,no_match,0,0,0,0,0,0,0,
+Uber,Platform,verification,no_match,0,0,0,0,0,0,0,
+Uber,Platform,transfer,review_only,2,0,0,0,0,0,2,96e354e9850478d2f1e5
+Uber,Platform,transfer_safeguard,statement_cue,4,1,1,0,0,0,2,dc44bd9887c23ae01681
+Uber,Platform,authority_access,conditional_cue,3,0,1,0,0,0,2,0d5f3ef21b9393a25cad
+Uber,Platform,business_transfer,no_match,0,0,0,0,0,0,0,
+Uber,Platform,deidentification,no_match,0,0,0,0,0,0,0,
+Uber,Platform,scope_exclusion,no_match,0,0,0,0,0,0,0,
+xAI,AI,model_training,compare_scope,4,2,0,1,0,0,1,025bc1b8a25bea1b96f8
+xAI,AI,model_improvement,statement_cue,1,1,0,0,0,0,0,a3a3edb8cebeab379fb5
+xAI,AI,sale,no_match,0,0,0,0,0,0,0,
+xAI,AI,sharing,statement_cue,1,1,0,0,0,0,0,392532a41f70bf6f8fc0
+xAI,AI,non_user,no_match,0,0,0,0,0,0,0,
+xAI,AI,control_limits,limitation_cue,1,0,0,0,0,1,0,1727380ad1d5a34c9ba4
+xAI,AI,minors,compare_scope,3,0,2,1,0,0,0,7d4e10ce17ad58cb6004
+xAI,AI,external_sources,review_only,1,0,0,0,0,0,1,5eb024ff8937eb9832c5
+xAI,AI,targeted_ads,review_only,1,0,0,0,0,0,1,ba488eff5f46c9e94e91
+xAI,AI,profiling,no_match,0,0,0,0,0,0,0,
+xAI,AI,biometrics,no_match,0,0,0,0,0,0,0,
+xAI,AI,location,statement_cue,3,1,2,0,0,0,0,6335ff97d7201351652b
+xAI,AI,retention,no_match,0,0,0,0,0,0,0,
+xAI,AI,deletion,compare_scope,3,0,1,1,1,0,0,2231e053e77ee27755fb
+xAI,AI,retention_exception,compare_scope,7,1,4,1,1,0,0,a6cb5eb696fca5747aa9
+xAI,AI,gpc,no_match,0,0,0,0,0,0,0,
+xAI,AI,dnt,denial_cue,1,0,0,1,0,0,0,40a4752bc9b591fa94da
+xAI,AI,opt_out,control_cue,1,0,0,0,1,0,0,9200a8405b834798ac2d
+xAI,AI,verification,control_cue,7,0,0,0,7,0,0,dd62b6e8dfb6a69b2cc9
+xAI,AI,transfer,no_match,0,0,0,0,0,0,0,
+xAI,AI,transfer_safeguard,no_match,0,0,0,0,0,0,0,
+xAI,AI,authority_access,review_only,1,0,0,0,0,0,1,0abc4a85c3085f5bdabd
+xAI,AI,business_transfer,review_only,1,0,0,0,0,0,1,7000450b4200a2c6cc29
+xAI,AI,deidentification,conditional_cue,2,0,2,0,0,0,0,478b0594492227e67e17
+xAI,AI,scope_exclusion,limitation_cue,1,0,0,0,0,1,0,a4ecab11b00b93c7f2b7

@@ -47,7 +47,7 @@ def main() -> None:
     # ── Fetch ──────────────────────────────────────────────────
     print(f"\nFetching: {args.url}")
     try:
-        text = fetch_policy(args.url)
+        text, source, selected_url = fetch_policy(args.url, include_url=True)
     except RuntimeError as e:
         print(f"Error: {e}", file=sys.stderr)
         sys.exit(1)
@@ -68,7 +68,7 @@ def main() -> None:
     print_report(args.url, results)
 
     if args.json:
-        save_json(args.url, results, args.json)
+        save_json(args.url, results, args.json, source=source, retrieval_url=selected_url)
 
 
 if __name__ == "__main__":

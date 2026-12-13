@@ -30,7 +30,6 @@ for _s in (sys.stdout, sys.stderr):
 
 from privacy_analyzer.scraper import fetch_policy
 from privacy_analyzer.analyzer import analyze
-from privacy_analyzer.semantic_extractor import extract_supply_chain
 
 # ── Company list ──────────────────────────────────────────────────────────────
 # Format: (display_name, primary_url, [fallback_urls], category)
@@ -336,6 +335,10 @@ def main():
     parser.add_argument("--fresh",     action="store_true",
                         help="Ignore existing checkpoints and re-collect every company")
     args = parser.parse_args()
+    if not args.no_llm:
+        if not os.environ.get("NVIDIA_API_KEY"):
+            parser.error("Set NVIDIA_API_KEY or run with --no-llm")
+        from privacy_analyzer.semantic_extractor import extract_supply_chain
 
     os.makedirs(OUTPUT_DIR, exist_ok=True)
     csv_rows, failed, low_quality = [], [], []
@@ -349,7 +352,8 @@ def main():
             sc = d.get("analysis", {}).get("semantic_supply_chain")
             # Must have run extraction unless it was an intentional --no-llm
             # skip; a missing/None sc means the run died before extraction.
-            return isinstance(sc, dict)
+            return (isinstance(sc, dict) and (args.no_llm or
+                    (not sc.get("skipped") and not sc.get("_meta", {}).get("chunks_failed"))))
         except Exception:
             return False
 
@@ -380,11 +384,11 @@ def main():
 
         # ── Fetch with fallback chain ──────────────────────────
         try:
-            text, source = fetch_policy(
+            text, source, selected_url = fetch_policy(
                 primary_url,
                 fallback_urls=fallbacks,
                 use_wayback=True,
-                retry_on_429=2
+                retry_on_429=2, include_url=True
             )
         except RuntimeError as e:
             print(f"  ✗ ALL STRATEGIES FAILED: {e}\n")
@@ -409,7 +413,7 @@ def main():
         results = analyze(text)
         if args.no_llm:
             results["semantic_supply_chain"] = {"entities": [], "skipped": "no-llm flag"}
-        elif results.get("third_party_sharing", {}).get("detected", False):
+        else:
             print("    Sending to LLM for Semantic Extraction...")
 
             # Feed the FULL policy text to the extractor. The previous
@@ -421,8 +425,6 @@ def main():
 
             # Run the LLM and add the data to your results
             results["semantic_supply_chain"] = extract_supply_chain(policy_text, name)
-        else:
-            results["semantic_supply_chain"] = {"entities": []}
 
         print(f"  Grade     : {results['readability']['grade_level']}  "
               f"|  Ease: {results['readability']['reading_ease']}  "
@@ -442,6 +444,7 @@ def main():
             "category":   category,
             "source_url": primary_url,
             "data_source": source,
+            "retrieval_url": selected_url,
             "scraped_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
             "analysis":   results
         }
